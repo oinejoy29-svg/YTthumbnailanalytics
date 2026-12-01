@@ -1,141 +1,45 @@
 {
-  "updatedAt": "2026-11-21T10:29:25",
+  "updatedAt": "2026-12-01T00:20:27",
   "events": [
     {
-      "id": "3604",
-      "date": "2026-11-02",
-      "genre": "LIVE",
-      "category": "ライブ/イベント",
-      "title": "≒JOY 全国ツアー2026「この夏 全部 全部 僕にください」 宮城県・東京エレクトロンホール宮城 大ホール",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/3604"
-    },
-    {
-      "id": "3973",
-      "date": "2026-11-07",
-      "genre": "FES",
-      "category": "ライブ/イベント",
-      "title": "早稲田祭2026「StarryCube ANIME FES 2026 powered by 早稲田大学アニメ声優会」※江角怜音、小澤愛実",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/3973"
-    },
-    {
-      "id": "4098",
-      "date": "2026-11-13",
+      "id": "4158",
+      "date": "2026-12-05",
       "genre": "TV",
       "category": "メディア",
-      "title": "日本テレビ系「バズリズム02」※≒JOY",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4098"
+      "title": "TOKYO MX「音ボケPOPS」※天野香乃愛、市原愛弓、江角怜音",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4158"
     },
     {
-      "id": "3512",
-      "date": "2026-11-14",
-      "genre": "FES",
-      "category": "ライブ/イベント",
-      "title": "『LoveLive! Series 15th Anniversary ラブライブ！フェス』※村山結香",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/3512"
-    },
-    {
-      "id": "4113",
-      "date": "2026-11-14",
-      "genre": "BOOK",
+      "id": "4119",
+      "date": "2026-12-06",
+      "genre": "STAGE",
       "category": "メディア",
-      "title": "週刊プレイボーイ公式YouTubeチャンネル 週プレChannel「デジタル写真集　本人が語ってみた！」※逢田珠里依",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4113"
+      "title": "BS-TBS「SASUKEアイドル予選会2026 激闘の舞台裏完全密着SP」※大信田美月、小澤愛実",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4119"
     },
     {
-      "id": "3513",
-      "date": "2026-11-15",
-      "genre": "FES",
-      "category": "ライブ/イベント",
-      "title": "『LoveLive! Series 15th Anniversary ラブライブ！フェス』※村山結香",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/3513"
-    },
-    {
-      "id": "4108",
-      "date": "2026-11-16",
-      "genre": "STREAM",
+      "id": "4121",
+      "date": "2026-12-20",
+      "genre": "TV",
       "category": "メディア",
-      "title": "リスパ「#ニアジョイとリスパ」※大信田美月、小澤愛実、山田杏佳、山野愛月",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4108"
+      "title": "TBSチャンネル1「SASUKEアイドル予選会2026完全版」※大信田美月、小澤愛実",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4121"
     },
     {
-      "id": "4109",
-      "date": "2026-11-18",
-      "genre": "STREAM",
-      "category": "メディア",
-      "title": "リスパ「#ニアジョイとリスパ」※市原愛弓、大西葵、髙橋舞、村山結香",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4109"
-    },
-    {
-      "id": "4028",
-      "date": "2026-11-19",
-      "genre": "OTHER",
-      "category": "メディア",
-      "title": "ワニブックスWEBマガジン「Newsクランチ！」連載『≒JOY大信田美月の推し麺を探せ！』※大信田美月",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4028"
-    },
-    {
-      "id": "4095",
-      "date": "2026-11-20",
-      "genre": "OTHER",
-      "category": "メディア",
-      "title": "ASCII.jp web連載「ニアジョイどらい部」※江角怜音、山田杏佳",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4095"
-    },
-    {
-      "id": "4110",
-      "date": "2026-11-20",
-      "genre": "STREAM",
-      "category": "メディア",
-      "title": "リスパ「#ニアジョイとリスパ」※逢田珠里依、天野香乃愛、江角怜音、藤沢莉子",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4110"
-    },
-    {
-      "id": "4074",
-      "date": "2026-11-25",
-      "genre": "RELEASE",
-      "category": "リリース",
-      "title": "【発売日】≒JOY 6thシングル『ロックスター様』",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4074"
-    },
-    {
-      "id": "4111",
-      "date": "2026-11-25",
-      "genre": "STREAM",
-      "category": "メディア",
-      "title": "リスパ「#ニアジョイとリスパ」※≒JOY",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4111"
-    },
-    {
-      "id": "4125",
-      "date": "2026-11-25",
-      "genre": "OTHER",
-      "category": "メディア",
-      "title": "文化放送「矢吹奈子のレコメン！」※市原愛弓、藤沢莉子",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4125"
-    },
-    {
-      "id": "4129",
-      "date": "2026-11-26",
-      "genre": "OTHER",
-      "category": "メディア",
-      "title": "Lucky FM(茨城放送)「MUSIC STATE」※天野香乃愛、江角怜音",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4129"
-    },
-    {
-      "id": "4117",
-      "date": "2026-11-27",
-      "genre": "STREAM",
-      "category": "メディア",
-      "title": "TOKYO MX「バンマニ!リアルアイカツ！チャレンジ～現役アイドルがアイカツ！ゲームバトル～」※天野香乃愛",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/4117"
-    },
-    {
-      "id": "3822",
-      "date": "2026-11-28",
+      "id": "3823",
+      "date": "2026-12-25",
       "genre": "LIVE",
       "category": "ライブ/イベント",
-      "title": "≒JOY 全国ツアー2026「この夏 全部 全部 僕にください」香川県・レクザムホール 大ホール",
-      "url": "https://nearly-equal-joy.jp/schedule/detail/3822"
+      "title": "≒JOY 全国ツアー2026「この夏 全部 全部 僕にください」東京都・TOYOTA ARENA TOKYO",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/3823"
+    },
+    {
+      "id": "4080",
+      "date": "2026-12-30",
+      "genre": "EVENT",
+      "category": "ライブ/イベント",
+      "title": "「COUNTDOWN JAPAN 26/27」※≒JOY",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4080"
     }
   ]
 }
