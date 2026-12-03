@@ -1850,22 +1850,22 @@
     },
     {
       "date": "2026-12-03",
-      "subscribers": 936,
+      "subscribers": 938,
       "forecasts": {
         "30": {
-          "positive": 1096,
-          "standard": 1069,
-          "cautious": 1042
+          "positive": 1104,
+          "standard": 1076,
+          "cautious": 1048
         },
         "90": {
-          "positive": 1415,
-          "standard": 1335,
-          "cautious": 1255
+          "positive": 1435,
+          "standard": 1352,
+          "cautious": 1269
         },
         "365": {
-          "positive": 2879,
-          "standard": 2555,
-          "cautious": 2231
+          "positive": 2954,
+          "standard": 2618,
+          "cautious": 2282
         }
       }
     }
