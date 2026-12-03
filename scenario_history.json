@@ -1847,6 +1847,27 @@
           "cautious": 2329
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "subscribers": 935,
+      "forecasts": {
+        "30": {
+          "positive": 1092,
+          "standard": 1066,
+          "cautious": 1039
+        },
+        "90": {
+          "positive": 1405,
+          "standard": 1327,
+          "cautious": 1248
+        },
+        "365": {
+          "positive": 2841,
+          "standard": 2524,
+          "cautious": 2206
+        }
+      }
     }
   ],
   "milestoneForecasts": [
