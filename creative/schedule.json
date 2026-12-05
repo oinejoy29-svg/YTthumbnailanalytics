@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T00:20:27",
+  "updatedAt": "2026-12-05T11:22:20",
   "events": [
     {
       "id": "4158",
@@ -16,6 +16,14 @@
       "category": "メディア",
       "title": "BS-TBS「SASUKEアイドル予選会2026 激闘の舞台裏完全密着SP」※大信田美月、小澤愛実",
       "url": "https://nearly-equal-joy.jp/schedule/detail/4119"
+    },
+    {
+      "id": "4180",
+      "date": "2026-12-09",
+      "genre": "TV",
+      "category": "メディア",
+      "title": "関西テレビ「ピーチケパーチケ」 ※≒JOY",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4180"
     },
     {
       "id": "4121",
@@ -40,6 +48,14 @@
       "category": "ライブ/イベント",
       "title": "「COUNTDOWN JAPAN 26/27」※≒JOY",
       "url": "https://nearly-equal-joy.jp/schedule/detail/4080"
+    },
+    {
+      "id": "4195",
+      "date": "2026-12-31",
+      "genre": "EVENT",
+      "category": "ライブ/イベント",
+      "title": "「第10回 ももいろ歌合戦」※≒JOY",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4195"
     }
   ]
 }

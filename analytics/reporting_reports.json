@@ -343,11 +343,11 @@
     "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20726048346?alt=media"
   },
   {
-    "id": "20755577621",
+    "id": "20876668300",
     "startTime": "2026-11-02T08:00:00Z",
     "endTime": "2026-11-03T08:00:00Z",
-    "createTime": "2026-11-09T06:49:37.526821Z",
-    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20755577621?alt=media"
+    "createTime": "2026-12-04T08:18:46.716347Z",
+    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20876668300?alt=media"
   },
   {
     "id": "20755338092",
@@ -518,17 +518,52 @@
     "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20853352276?alt=media"
   },
   {
-    "id": "20847142550",
+    "id": "20858767066",
     "startTime": "2026-11-27T08:00:00Z",
     "endTime": "2026-11-28T08:00:00Z",
-    "createTime": "2026-11-28T23:43:38.856697Z",
-    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20847142550?alt=media"
+    "createTime": "2026-12-01T21:12:37.243282Z",
+    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20858767066?alt=media"
   },
   {
-    "id": "20851040761",
+    "id": "20866563152",
     "startTime": "2026-11-28T08:00:00Z",
     "endTime": "2026-11-29T08:00:00Z",
-    "createTime": "2026-11-30T01:10:12.222473Z",
-    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20851040761?alt=media"
+    "createTime": "2026-12-03T04:07:44.063221Z",
+    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20866563152?alt=media"
+  },
+  {
+    "id": "20869742841",
+    "startTime": "2026-11-29T08:00:00Z",
+    "endTime": "2026-11-30T08:00:00Z",
+    "createTime": "2026-12-03T17:38:45.423111Z",
+    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20869742841?alt=media"
+  },
+  {
+    "id": "20877286021",
+    "startTime": "2026-11-30T08:00:00Z",
+    "endTime": "2026-12-01T08:00:00Z",
+    "createTime": "2026-12-04T18:08:59.135021Z",
+    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20877286021?alt=media"
+  },
+  {
+    "id": "20865594277",
+    "startTime": "2026-12-01T08:00:00Z",
+    "endTime": "2026-12-02T08:00:00Z",
+    "createTime": "2026-12-03T01:38:59.975980Z",
+    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20865594277?alt=media"
+  },
+  {
+    "id": "20873295885",
+    "startTime": "2026-12-02T08:00:00Z",
+    "endTime": "2026-12-03T08:00:00Z",
+    "createTime": "2026-12-04T03:55:50.441972Z",
+    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20873295885?alt=media"
+  },
+  {
+    "id": "20880267415",
+    "startTime": "2026-12-03T08:00:00Z",
+    "endTime": "2026-12-04T08:00:00Z",
+    "createTime": "2026-12-05T02:39:32.548179Z",
+    "downloadUrl": "https://youtubereporting.googleapis.com/v1/media/CHANNEL/iLmCoftZHWXSFuQlnEJSsQ/jobs/29172486-413e-4639-a700-7a624d64d652/reports/20880267415?alt=media"
   }
 ]
