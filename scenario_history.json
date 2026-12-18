@@ -2186,22 +2186,22 @@
     },
     {
       "date": "2026-12-19",
-      "subscribers": 998,
+      "subscribers": 1000,
       "forecasts": {
         "30": {
-          "positive": 1150,
-          "standard": 1124,
-          "cautious": 1099
+          "positive": 1158,
+          "standard": 1131,
+          "cautious": 1105
         },
         "90": {
-          "positive": 1453,
-          "standard": 1377,
-          "cautious": 1301
+          "positive": 1473,
+          "standard": 1394,
+          "cautious": 1315
         },
         "365": {
-          "positive": 2842,
-          "standard": 2535,
-          "cautious": 2227
+          "positive": 2918,
+          "standard": 2598,
+          "cautious": 2278
         }
       }
     }
@@ -2212,6 +2212,12 @@
       "targetMilestone": 1000,
       "createdAt": "2026-09-06",
       "initialForecastDate": "2026-11-27"
+    },
+    {
+      "fromMilestone": 1000,
+      "targetMilestone": 1500,
+      "createdAt": "2026-12-19",
+      "initialForecastDate": "2027-04-13"
     }
   ]
 }
