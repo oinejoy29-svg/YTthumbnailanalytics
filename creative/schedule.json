@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T11:22:20",
+  "updatedAt": "2026-12-21T05:50:10",
   "events": [
     {
       "id": "4158",
@@ -18,12 +18,76 @@
       "url": "https://nearly-equal-joy.jp/schedule/detail/4119"
     },
     {
+      "id": "4172",
+      "date": "2026-12-07",
+      "genre": "TV",
+      "category": "メディア",
+      "title": "東海テレビ 「スイッチ！」 ※天野香乃愛、江角怜音",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4172"
+    },
+    {
+      "id": "4174",
+      "date": "2026-12-07",
+      "genre": "OTHER",
+      "category": "メディア",
+      "title": "FM AICHI「AFTERNOON COLORS」※天野香乃愛、江角怜音",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4174"
+    },
+    {
       "id": "4180",
       "date": "2026-12-09",
       "genre": "TV",
       "category": "メディア",
       "title": "関西テレビ「ピーチケパーチケ」 ※≒JOY",
       "url": "https://nearly-equal-joy.jp/schedule/detail/4180"
+    },
+    {
+      "id": "4204",
+      "date": "2026-12-14",
+      "genre": "FES",
+      "category": "メディア",
+      "title": "TBS系「CDTVライブ！ライブ！クリスマス LOVE SONG Fes.」※≒JOY",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4204"
+    },
+    {
+      "id": "4201",
+      "date": "2026-12-15",
+      "genre": "OTHER",
+      "category": "メディア",
+      "title": "Fm yokohama「Tresen」※小澤愛実、山田杏佳",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4201"
+    },
+    {
+      "id": "4217",
+      "date": "2026-12-16",
+      "genre": "TV",
+      "category": "メディア",
+      "title": "テレビ埼玉「マチコミ」※藤沢莉子",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4217"
+    },
+    {
+      "id": "4208",
+      "date": "2026-12-17",
+      "genre": "OTHER",
+      "category": "メディア",
+      "title": "FM AICHI「中電シーティーアイWelcome Generation」※天野香乃愛、江角怜音",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4208"
+    },
+    {
+      "id": "4210",
+      "date": "2026-12-19",
+      "genre": "OTHER",
+      "category": "メディア",
+      "title": "FM AICHI「沢井里奈のさわやか#さわーたいむ」※天野香乃愛、江角怜音",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4210"
+    },
+    {
+      "id": "4242",
+      "date": "2026-12-19",
+      "genre": "STAGE",
+      "category": "メディア",
+      "title": "テレビ西日本「TGC北九州2026舞台裏 めっちゃいいネ！福岡・北九州」※≒JOY",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4242"
     },
     {
       "id": "4121",
@@ -40,6 +104,14 @@
       "category": "ライブ/イベント",
       "title": "≒JOY 全国ツアー2026「この夏 全部 全部 僕にください」東京都・TOYOTA ARENA TOKYO",
       "url": "https://nearly-equal-joy.jp/schedule/detail/3823"
+    },
+    {
+      "id": "4212",
+      "date": "2026-12-27",
+      "genre": "TV",
+      "category": "メディア",
+      "title": "テレビ朝日(関東ローカル)「ゲームズ・ボンド」※逢田珠里依、小澤愛実",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4212"
     },
     {
       "id": "4080",
