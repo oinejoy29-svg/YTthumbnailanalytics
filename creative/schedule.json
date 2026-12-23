@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T05:50:10",
+  "updatedAt": "2026-12-23T09:24:45",
   "events": [
     {
       "id": "4158",
@@ -98,6 +98,22 @@
       "url": "https://nearly-equal-joy.jp/schedule/detail/4121"
     },
     {
+      "id": "4244",
+      "date": "2026-12-22",
+      "genre": "OTHER",
+      "category": "メディア",
+      "title": "ASCII.jp web連載「ニアジョイどらい部」※小澤愛実、髙橋舞",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4244"
+    },
+    {
+      "id": "4247",
+      "date": "2026-12-23",
+      "genre": "TV",
+      "category": "メディア",
+      "title": "フジテレビ「めざましテレビ」※江角怜音",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4247"
+    },
+    {
       "id": "3823",
       "date": "2026-12-25",
       "genre": "LIVE",
@@ -128,6 +144,14 @@
       "category": "ライブ/イベント",
       "title": "「第10回 ももいろ歌合戦」※≒JOY",
       "url": "https://nearly-equal-joy.jp/schedule/detail/4195"
+    },
+    {
+      "id": "4249",
+      "date": "2026-12-31",
+      "genre": "FES",
+      "category": "メディア",
+      "title": "TBS系「CDTVライブ！ライブ！年越しカウントダウンFes.2026→2027」※≒JOY",
+      "url": "https://nearly-equal-joy.jp/schedule/detail/4249"
     }
   ]
 }
