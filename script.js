@@ -4254,7 +4254,6 @@ function openCollage() {
   setCollageSelect("collageSort", collageSort);
   setCollageSelect("collageMember", "");
   $("collageIncludePreviews").checked = false;
-  $("collageIncludePreviews").checked = false;
   refreshCollage(0);
 }
 
@@ -4280,7 +4279,6 @@ async function refreshCollage(page = 0) {
   clearCollagePreviewUrls();
   const items = await getCollageItems();
   if (token !== collageRenderToken) {
-    clearCollagePreviewUrls();
     return;
   }
 
@@ -5105,6 +5103,10 @@ $("tagEditModal")
   );
 
   $("openCollage").onclick = openCollage;
+  $("closeCollage").onclick = closeCollage;
+  $("collageModal").addEventListener("click", event => {
+    if (event.target === $("collageModal")) closeCollage();
+  });
   $("downloadCollage").onclick = downloadCollage;
   ["collageFormat", "collageSort", "collageMember"].forEach(id => {
     const root = $(id);
