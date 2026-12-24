@@ -283,9 +283,13 @@
     ).slice();
 
     sorted.sort((a, b) => {
-      if (sort === "oldest") return Number(a.createdAt || 0) - Number(b.createdAt || 0);
-      if (sort === "popular") return 0;
-      return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+      const aCreatedAt = Number(a.createdAt || 0);
+      const bCreatedAt = Number(b.createdAt || 0);
+
+      // プレビュー動画は通常動画より常に上に表示する。
+      // 再生数などの数値を持たないため、数値系ソートでは新しい順にする。
+      if (sort === "oldest") return aCreatedAt - bCreatedAt;
+      return bCreatedAt - aCreatedAt;
     });
 
     const fragment = document.createDocumentFragment();
