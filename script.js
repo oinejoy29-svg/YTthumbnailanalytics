@@ -27,6 +27,22 @@ const [, m, d] = s.split("-");
 return `${Number(m)}/${Number(d)}`;
 };
 
+const CURRENT_SUBSCRIBER_OVERRIDE_KEY = "joyCurrentSubscriberOverride";
+
+function getCurrentSubscriberCount() {
+  try {
+    const saved = localStorage.getItem(CURRENT_SUBSCRIBER_OVERRIDE_KEY);
+    if (saved !== null && saved !== "") {
+      const value = Number(saved);
+      if (Number.isFinite(value) && value >= 0) return value;
+    }
+  } catch (error) {
+    console.warn("Subscriber override unavailable:", error);
+  }
+  const rows = DATA.subscribers || [];
+  return Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+}
+
 function todayJST() {
 return new Intl.DateTimeFormat("en-CA", {
 timeZone: "Asia/Tokyo",
@@ -227,7 +243,7 @@ Subscriber data
 ========================================================= */
 
 function sortedSubscribers() {
-return applySubscriberOverrides(
+const rows = applySubscriberOverrides(
 [
 ...(DATA.subscribers || [])
 ].sort(
@@ -238,6 +254,9 @@ String(b.date)
 )
 )
 );
+const rawCurrent = Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+const offset = getCurrentSubscriberCount() - rawCurrent;
+return rows.map(row => ({ ...row, count: Number(row.count) + offset }));
 }
 
 function latestRecord() {
@@ -328,12 +347,7 @@ prev.count
 return 0;
 }
 
-const current =
-Number(
-DATA.currentSubscriberCount ??
-latestRecord()?.count ??
-0
-);
+const current = getCurrentSubscriberCount();
 
 const latest =
 latestRecord();
@@ -361,12 +375,7 @@ sortedSubscribers();
 const latest =
 latestRecord();
 
-const current =
-Number(
-DATA.currentSubscriberCount ??
-latest?.count ??
-0
-);
+const current = getCurrentSubscriberCount();
 
 $("currentSubs").textContent =
 `${fmt(current)}人`;
@@ -3622,12 +3631,7 @@ function generateTrendAnalysis() {
      次の100人
   ========================= */
 
-  const current =
-    Number(
-      DATA.currentSubscriberCount ??
-      rows.at(-1)?.count ??
-      0
-    );
+  const current = getCurrentSubscriberCount();
 
   const nextMilestone =
     (Math.floor(current / 100) + 1) *
@@ -5299,3 +5303,9 @@ document.addEventListener(
     }
   }
 );
+
+window.addEventListener("joySubscriberCountChanged", () => {
+  renderSummary();
+  renderCharts();
+  renderSubscriberHistory();
+});
