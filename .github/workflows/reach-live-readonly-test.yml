@@ -1,0 +1,132 @@
+name: Reach live API read-only validation
+
+on:
+  push:
+    branches:
+      - maintenance/incremental-reach-report-download
+    paths:
+      - ".github/workflows/reach-live-readonly-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-readonly-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YT_ANALYTICS_CLIENT_ID: ${{ secrets.YT_ANALYTICS_CLIENT_ID }}
+      YT_ANALYTICS_CLIENT_SECRET: ${{ secrets.YT_ANALYTICS_CLIENT_SECRET }}
+      YT_ANALYTICS_REFRESH_TOKEN: ${{ secrets.YT_ANALYTICS_REFRESH_TOKEN }}
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install API client
+        run: pip install google-auth google-api-python-client requests
+      - name: Read-only download and validate existing reports
+        run: |
+          python - <<'PY'
+          import csv
+          import io
+          import os
+          import sys
+          import requests
+          from google.oauth2.credentials import Credentials
+          from google.auth.transport.requests import Request
+          from googleapiclient.discovery import build
+
+          names = ["YT_ANALYTICS_CLIENT_ID", "YT_ANALYTICS_CLIENT_SECRET", "YT_ANALYTICS_REFRESH_TOKEN"]
+          missing = [name for name in names if not os.environ.get(name)]
+          if missing:
+              print("Missing required GitHub Actions secrets:", ", ".join(missing))
+              sys.exit(2)
+
+          credentials = Credentials(
+              token=None,
+              refresh_token=os.environ["YT_ANALYTICS_REFRESH_TOKEN"],
+              token_uri="https://oauth2.googleapis.com/token",
+              client_id=os.environ["YT_ANALYTICS_CLIENT_ID"],
+              client_secret=os.environ["YT_ANALYTICS_CLIENT_SECRET"],
+              scopes=["https://www.googleapis.com/auth/yt-analytics.readonly"],
+          )
+          credentials.refresh(Request())
+          api = build("youtubereporting", "v1", credentials=credentials, cache_discovery=False)
+
+          target_type = "channel_reach_combined_a1"
+          jobs = api.jobs().list(includeSystemManaged=True).execute().get("jobs", [])
+          job = next((item for item in jobs if item.get("reportTypeId") == target_type), None)
+          if not job:
+              print("STOP: Existing Reach job not found. No job was created.")
+              sys.exit(3)
+
+          reports = []
+          token = None
+          while True:
+              args = {"jobId": job["id"]}
+              if token:
+                  args["pageToken"] = token
+              page = api.jobs().reports().list(**args).execute()
+              reports.extend(page.get("reports", []))
+              token = page.get("nextPageToken")
+              if not token:
+                  break
+
+          latest = {}
+          for report in reports:
+              key = (report.get("startTime"), report.get("endTime"))
+              if key not in latest or report.get("createTime", "") > latest[key].get("createTime", ""):
+                  latest[key] = report
+          reports = sorted(latest.values(), key=lambda r: r.get("startTime", ""))
+
+          print(f"Reach job found: yes")
+          print(f"Raw reports listed: {len(reports)}")
+          print(f"Unique report periods: {len(reports)}")
+          if not reports:
+              print("STOP: No generated reports available.")
+              sys.exit(4)
+
+          required = {"date", "video_id", "video_thumbnail_impressions", "video_thumbnail_impressions_ctr"}
+          total_rows = 0
+          failed = []
+          observed_columns = set()
+          for i, report in enumerate(reports, 1):
+              url = report.get("downloadUrl")
+              if not url:
+                  failed.append((i, "missing download URL"))
+                  continue
+              try:
+                  response = requests.get(
+                      url,
+                      headers={"Authorization": f"Bearer {credentials.token}"},
+                      timeout=120,
+                  )
+                  response.raise_for_status()
+                  reader = csv.DictReader(io.StringIO(response.text))
+                  rows = list(reader)
+                  columns = set(reader.fieldnames or [])
+                  observed_columns.update(columns)
+                  missing_columns = required - columns
+                  if missing_columns:
+                      failed.append((i, "missing columns: " + ", ".join(sorted(missing_columns))))
+                      continue
+                  total_rows += len(rows)
+                  if i == 1 or i == len(reports) or i % 10 == 0:
+                      print(f"Downloaded {i}/{len(reports)} periods; rows in this report: {len(rows)}")
+              except Exception as exc:
+                  failed.append((i, type(exc).__name__))
+
+          print(f"Successfully downloaded/validated periods: {len(reports) - len(failed)}/{len(reports)}")
+          print(f"Total CSV rows: {total_rows}")
+          print(f"Required columns present: {required <= observed_columns}")
+          if failed:
+              print(f"Failed periods: {len(failed)}")
+              for index, reason in failed[:10]:
+                  print(f"  report #{index}: {reason}")
+              sys.exit(5)
+          print("PASS: Live YouTube Reporting API read-only validation")
+          PY
