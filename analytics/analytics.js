@@ -3392,6 +3392,40 @@ function setOverviewMetric(
 }
 
 
+function getOverviewPublishedVideoCount(){
+
+  if(currentPeriod === "all"){
+    return REAL_VIDEOS.length;
+  }
+
+  const periodRows = getOverviewPeriodRows();
+  const dates = periodRows
+    .map(row => String(row?.date || "").slice(0, 10))
+    .filter(date => /^\\d{4}-\\d{2}-\\d{2}$/.test(date))
+    .sort();
+
+  if(!dates.length){
+    return 0;
+  }
+
+  const startDate = dates[0];
+  const endDate = dates[dates.length - 1];
+
+  return REAL_VIDEOS.filter(video => {
+    const publishedDate = String(
+      video.publishedPacificDate ||
+      video.publishedDate ||
+      video.date ||
+      ""
+    ).slice(0, 10);
+
+    return /^\\d{4}-\\d{2}-\\d{2}$/.test(publishedDate) &&
+      publishedDate >= startDate &&
+      publishedDate <= endDate;
+  }).length;
+}
+
+
 function renderOverviewRealSummary(){
 
   const summary =
@@ -3417,7 +3451,7 @@ function renderOverviewRealSummary(){
   setOverviewMetric(
     "動画本数",
     formatInteger(
-      REAL_VIDEOS.length
+      getOverviewPublishedVideoCount()
     )
   );
 
