@@ -3113,13 +3113,13 @@ body.page-leaving{
 
 
 
-/* Thumbnail collection controls — reuse the site's custom-select language */
+/* Thumbnail collection controls — reuse the site's existing components */
 .collage-controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   margin: 18px 0 14px;
-  align-items: start;
+  align-items: stretch;
 }
 .collage-custom-select { min-width: 0; width: 100%; }
 .collage-custom-select .custom-select-trigger {
@@ -3137,7 +3137,6 @@ body.page-leaving{
   overflow-y: auto;
 }
 .collage-preview-toggle {
-  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -3157,15 +3156,19 @@ body.page-leaving{
   margin: 0;
   accent-color: var(--ink);
 }
+#collagePages { flex: 1; min-width: 0; }
 .collage-grid {
   grid-template-columns: repeat(var(--collage-columns, 10), minmax(0, 1fr));
 }
 .collage-empty-cell { aspect-ratio: 16 / 9; background: #fff; }
 .collage-empty { color: #777; font-size: 11px; font-weight: 700; }
 @media(max-width:800px) {
-  .collage-controls { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .collage-controls { gap: 8px; }
   .collage-custom-select .custom-select-trigger { min-height: 38px; padding: 8px 9px; font-size: 10px; }
   .collage-custom-select .custom-select-menu button { font-size: 11px; padding: 10px; }
   .collage-preview-toggle { font-size: 11px; }
+  .collage-toolbar { align-items: flex-start; flex-direction: column; }
+  #collagePages { width: 100%; }
+  #downloadCollage { align-self: flex-start; }
   .collage-grid { grid-template-columns: repeat(var(--collage-columns, 10), minmax(0, 1fr)); }
 }
