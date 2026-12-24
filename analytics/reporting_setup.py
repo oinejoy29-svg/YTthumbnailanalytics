@@ -2,6 +2,9 @@ import os
 import json
 import csv
 import io
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 import requests
 
 from collections import defaultdict
@@ -74,6 +77,39 @@ def normalize_date(value):
         )
 
     return value
+
+
+def report_period_key(report):
+    return (
+        f"{report.get('startTime', '')}|"
+        f"{report.get('endTime', '')}"
+    )
+
+
+def report_start_date(report):
+    """
+    YouTube Reporting APIの1日分の期間開始時刻を
+    America/Los_Angelesの日付に変換する。
+    """
+    value = report.get("startTime")
+
+    if not value:
+        return None
+
+    try:
+        parsed = datetime.fromisoformat(
+            value.replace("Z", "+00:00")
+        )
+
+        return (
+            parsed
+            .astimezone(ZoneInfo("America/Los_Angeles"))
+            .date()
+            .isoformat()
+        )
+
+    except (TypeError, ValueError):
+        return None
 
 
 def download_report(download_url, credentials):
@@ -559,107 +595,134 @@ credentials.refresh(
 
 
 # =========================================================
-# DOWNLOAD ALL REPORTS
+# INCREMENTAL DOWNLOAD
+#
+# 前回成功した期間は再ダウンロードしない。
+# 同じ期間に新しいレポートIDが発行された場合は
+# その期間だけ取り直して既存の日別データを置き換える。
 # =========================================================
 
-print()
-print(
-    "Reachレポートを"
-    "すべて取得します"
+existing_output = {}
+
+if os.path.exists(DAILY_PATH):
+    try:
+        with open(
+            DAILY_PATH,
+            "r",
+            encoding="utf-8"
+        ) as f:
+            existing_output = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        existing_output = {}
+
+existing_meta = existing_output.get("meta", {})
+existing_daily_rows = existing_output.get("daily", [])
+
+processed_reports = existing_meta.get(
+    "processedReports",
+    {}
 )
 
+if not isinstance(processed_reports, dict):
+    processed_reports = {}
 
 all_rows = []
-
 successful_reports = 0
 failed_reports = 0
+affected_dates = set()
 
+pending_reports = [
+    report
+    for report in reports
+    if (
+        processed_reports
+        .get(report_period_key(report), {})
+        .get("id")
+        != report.get("id")
+    )
+]
+
+print()
+print(f"今回取得が必要なレポート: {len(pending_reports)}件")
+print(f"前回までに処理済みの期間: {len(processed_reports)}件")
+
+credentials.refresh(
+    Request()
+)
 
 for index, report in enumerate(
-    reports,
+    pending_reports,
     start=1
 ):
-
-    download_url = report.get(
-        "downloadUrl"
-    )
-
-    start_time = report.get(
-        "startTime",
-        ""
-    )
+    download_url = report.get("downloadUrl")
+    start_time = report.get("startTime", "")
+    period_key = report_period_key(report)
 
     if not download_url:
-
+        failed_reports += 1
         print(
-            f"[{index}/{len(reports)}] "
-            f"{start_time} "
-            "Download URLなし"
+            f"[{index}/{len(pending_reports)}] "
+            f"{start_time} Download URLなし"
         )
-
         continue
 
     try:
-
         rows = download_report(
             download_url,
             credentials
         )
 
-        all_rows.extend(
-            rows
-        )
+        all_rows.extend(rows)
+
+        # レポートが0行でも、その期間の既存データを
+        # 正しく空に置き換えられるよう期間開始日を記録する。
+        start_date = report_start_date(report)
+
+        if start_date:
+            affected_dates.add(start_date)
+
+        for row in rows:
+            date_value = normalize_date(
+                row.get("date")
+            )
+
+            if date_value:
+                affected_dates.add(date_value)
+
+        processed_reports[period_key] = {
+            "id": report.get("id"),
+            "rowCount": len(rows)
+        }
 
         successful_reports += 1
 
         print(
-            f"[{index}/{len(reports)}] "
-            f"{start_time} "
-            f"{len(rows)}行"
+            f"[{index}/{len(pending_reports)}] "
+            f"{start_time} {len(rows)}行"
         )
 
     except Exception as error:
-
         failed_reports += 1
 
         print(
-            f"[{index}/{len(reports)}] "
-            f"{start_time} "
-            "取得失敗:"
+            f"[{index}/{len(pending_reports)}] "
+            f"{start_time} 取得失敗:"
         )
-
-        print(
-            f"  {error}"
-        )
-
+        print(f"  {error}")
 
 print()
-print(
-    f"取得成功: "
-    f"{successful_reports}件"
-)
+print(f"今回の取得成功: {successful_reports}件")
+print(f"今回の取得失敗: {failed_reports}件")
+print(f"今回取得したRAWデータ: {len(all_rows)}行")
+print(f"今回更新対象の日付: {len(affected_dates)}日")
 
-print(
-    f"取得失敗: "
-    f"{failed_reports}件"
-)
-
-print(
-    f"RAWデータ総数: "
-    f"{len(all_rows)}行"
-)
-
-
-# =========================================================
-# SAVE ALL RAW ROWS
-# =========================================================
-
+# 生データは今回取得した分だけを一時保存する。
+# サイト表示用の全期間データはreach_daily.jsonに保持する。
 with open(
     RAW_ROWS_PATH,
     "w",
     encoding="utf-8"
 ) as f:
-
     json.dump(
         all_rows,
         f,
@@ -667,11 +730,9 @@ with open(
         indent=2
     )
 
-
 print()
 print(
-    f"{RAW_ROWS_PATH} "
-    "を保存しました"
+    f"{RAW_ROWS_PATH} に今回取得分のみ保存しました"
 )
 
 
@@ -853,6 +914,18 @@ for (
     )
 
 
+# 今回取得できた期間だけ既存データを置き換える。
+# 取得失敗した期間は既存データを保持し、次回実行時に再試行する。
+if affected_dates:
+    daily_rows = [
+        row
+        for row in existing_daily_rows
+        if row.get("date") not in affected_dates
+    ] + daily_rows
+else:
+    daily_rows = list(existing_daily_rows)
+
+
 daily_rows.sort(
     key=lambda row: (
         row["date"],
@@ -969,13 +1042,34 @@ output = {
             len(reports),
 
         "successfulReports":
-            successful_reports,
+            len(processed_reports),
 
         "failedReports":
-            failed_reports,
+            sum(
+                1
+                for report in reports
+                if (
+                    processed_reports
+                    .get(report_period_key(report), {})
+                    .get("id")
+                    != report.get("id")
+                )
+            ),
 
         "rawRowCount":
-            len(all_rows),
+            sum(
+                int(value.get("rowCount", 0))
+                for value in processed_reports.values()
+            ),
+
+        "processedReports":
+            processed_reports,
+
+        "lastRunDownloadedReports":
+            successful_reports,
+
+        "lastRunFailedReports":
+            failed_reports,
 
         "dailyRowCount":
             len(daily_rows),
@@ -1047,8 +1141,13 @@ print(
 )
 
 print(
-    "RAW行数:",
+    "今回取得したRAW行数:",
     len(all_rows)
+)
+
+print(
+    "処理済みレポート期間:",
+    len(processed_reports)
 )
 
 print(
