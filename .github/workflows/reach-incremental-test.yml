@@ -1,0 +1,65 @@
+name: Reach incremental change safety test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - maintenance/incremental-reach-report-download
+    paths:
+      - "analytics/reporting_setup.py"
+      - ".github/workflows/reach-incremental-test.yml"
+      - "tests/**"
+
+permissions:
+  contents: read
+
+jobs:
+  static-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile changed script
+        run: python -m py_compile analytics/reporting_setup.py
+      - name: Run mocked end-to-end tests
+        run: python -m unittest discover -s tests -p "test_reporting_setup_incremental.py" -v
+      - name: Check incremental safeguards exist
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+
+          path = Path("analytics/reporting_setup.py")
+          source = path.read_text(encoding="utf-8")
+          tree = ast.parse(source)
+
+          functions = {
+              node.name
+              for node in tree.body
+              if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+          }
+          required_functions = {
+              "report_period_key",
+              "report_start_date",
+          }
+          assert required_functions <= functions, (
+              f"Missing functions: {required_functions - functions}"
+          )
+
+          required_tokens = [
+              "pending_reports",
+              "processedReports",
+              "affected_dates",
+              "existing_daily_rows",
+              "lastRunFailedReports",
+          ]
+          missing = [token for token in required_tokens if token not in source]
+          assert not missing, f"Missing incremental safeguards: {missing}"
+
+          assert "America/Los_Angeles" in source
+          print("PASS: Python syntax and incremental safety markers")
+          PY
