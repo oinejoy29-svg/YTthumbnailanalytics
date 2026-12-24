@@ -573,6 +573,11 @@
       </div>
 
       <div class="video-preview-field">
+        <label>メンバータグ</label>
+        <div id="videoPreviewTagChoices" class="tag-edit-choices"></div>
+      </div>
+
+      <div class="video-preview-field">
         <label for="videoPreviewImage">
           サムネイル画像
         </label>
@@ -733,18 +738,35 @@
       </div>
 
 
+      <div class="collage-controls">
+        <label>表示形式
+          <select id="collageFormat">
+            <option value="paged">100枚ずつの一覧</option>
+            <option value="compact">余白を抑えた一覧</option>
+          </select>
+        </label>
+        <label>並び替え
+          <select id="collageSort">
+            <option value="oldest" selected>古い順</option>
+            <option value="popular">人気順</option>
+            <option value="member">メンバー順</option>
+          </select>
+        </label>
+        <label>メンバー
+          <select id="collageMember">
+            <option value="">すべてのメンバー</option>
+            MEMBER_OPTIONS_PLACEHOLDER
+          </select>
+        </label>
+        <label class="collage-preview-toggle">
+          <input id="collageIncludePreviews" type="checkbox">
+          プレビュー動画を含める
+        </label>
+      </div>
+
       <div class="collage-toolbar">
-
         <div id="collagePages"></div>
-
-        <button
-          class="primary-btn"
-          id="downloadCollage"
-          type="button"
-        >
-          画像を保存
-        </button>
-
+        <button class="primary-btn" id="downloadCollage" type="button">画像を保存</button>
       </div>
 
 
