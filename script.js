@@ -1368,6 +1368,12 @@ function renderVideos() {
                 loading="lazy"
               >
 
+              <div
+                class="video-wide-title"
+                style="--wide-title-font-size:${Math.max(8, 12 - Math.max(0, Array.from(video.title || "").length - 22) * 0.18)}px"
+                title="${escapeHtml(video.title || "")}"
+              >${escapeHtml(video.title || "")}</div>
+
               <div class="video-info">
 
                 <div class="video-title">
