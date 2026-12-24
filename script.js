@@ -4256,7 +4256,6 @@ function openCollage() {
   collageFormat = "paged";
   collageSort = "oldest";
   collageIncludePreviews = false;
-  setCollageSelect("collageFormat", collageFormat);
   setCollageSelect("collageSort", collageSort);
   setCollageSelect("collageMember", "");
   $("collageIncludePreviews").checked = false;
@@ -4284,27 +4283,29 @@ async function refreshCollage(page = 0) {
   const token = ++collageRenderToken;
   clearCollagePreviewUrls();
   const items = await getCollageItems();
-  if (token !== collageRenderToken) {
-    return;
-  }
+  if (token !== collageRenderToken) return;
 
   const layout = getCollageLayout(items.length);
-  const pages = collageFormat === "paged"
-    ? Math.max(1, Math.ceil(items.length / 100))
-    : 1;
-  page = Math.min(page, pages - 1);
-  const pageButtons = Array.from({ length: pages }, (_, index) => {
-    const first = collageFormat === "paged" ? index * 100 + 1 : 1;
-    const last = collageFormat === "paged" ? Math.min((index + 1) * 100, items.length) : items.length;
-    return `<button class="page-btn ${index === page ? "active" : ""}" data-page="${index}" type="button">${first}～${last}</button>`;
-  }).join("");
-  $("collagePages").innerHTML = pageButtons || '<span class="collage-empty">対象動画はありません</span>';
-  $("collagePages").querySelectorAll("[data-page]").forEach(button => {
-    button.addEventListener("click", () => refreshCollage(Number(button.dataset.page)));
+  const pages = Math.max(1, Math.ceil(items.length / 100));
+  page = Math.max(0, Math.min(page, pages - 1));
+
+  const allButton = `<button class="page-btn ${collageFormat === "compact" ? "active" : ""}" data-format="compact" type="button">1～${items.length}</button>`;
+  const pageButtons = Array.from({ length: pages }, (_, index) =>
+    `<button class="page-btn ${collageFormat === "paged" && index === page ? "active" : ""}" data-format="paged" data-page="${index}" type="button">${index * 100 + 1}～${(index + 1) * 100}</button>`
+  ).join("");
+  $("collagePages").innerHTML = items.length
+    ? allButton + pageButtons
+    : '<span class="collage-empty">対象動画はありません</span>';
+
+  $("collagePages").querySelectorAll("[data-format]").forEach(button => {
+    button.addEventListener("click", () => {
+      collageFormat = button.dataset.format;
+      refreshCollage(collageFormat === "paged" ? Number(button.dataset.page || 0) : 0);
+    });
   });
 
   const startIndex = collageFormat === "paged" ? page * 100 : 0;
-  const visible = items.slice(startIndex, startIndex + layout.capacity);
+  const visible = items.slice(startIndex, startIndex + (collageFormat === "paged" ? 100 : items.length));
   const cells = collageFormat === "paged" ? 100 : visible.length;
   $("collageGrid").style.setProperty("--collage-columns", layout.columns);
   $("collageGrid").innerHTML = Array.from({ length: cells }, (_, index) => {
@@ -5114,7 +5115,7 @@ $("tagEditModal")
     if (event.target === $("collageModal")) closeCollage();
   });
   $("downloadCollage").onclick = downloadCollage;
-  ["collageFormat", "collageSort", "collageMember"].forEach(id => {
+  ["collageSort", "collageMember"].forEach(id => {
     const root = $(id);
     const trigger = $(id + "Trigger");
     const menu = $(id + "Menu");
@@ -5130,7 +5131,6 @@ $("tagEditModal")
         const value = button.dataset.value;
         setCollageSelect(id, value);
         root.classList.remove("open");
-        if (id === "collageFormat") collageFormat = value;
         if (id === "collageSort") collageSort = value;
         refreshCollage(0);
       });
