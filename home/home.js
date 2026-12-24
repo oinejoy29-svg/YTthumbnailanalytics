@@ -242,7 +242,6 @@ function renderHomeTrending(){
     return;
   }
 
-
   const analyticsVideos =
     HOME_ANALYTICS_DATA?.videos;
 
@@ -250,15 +249,11 @@ function renderHomeTrending(){
     !analyticsVideos ||
     typeof analyticsVideos !== "object"
   ){
-
     section.hidden = true;
     return;
-
   }
 
-
   const candidates = [];
-
 
   Object.entries(
     analyticsVideos
@@ -270,142 +265,71 @@ function renderHomeTrending(){
           ? video.daily
           : [];
 
-
       /*
-        最低2日分ないと
-        「現在の伸び」を比較できない
+        直近1日と、その前7日間を比較する。
+        8日分そろわない動画は判定対象外。
       */
-
-      if(daily.length < 2){
+      if(daily.length < 8){
         return;
       }
-
-
-      const currentDay =
-        daily.length;
-
 
       const latestViews =
         getValidHomeNumber(
-          daily[
-            currentDay - 1
-          ]?.views
+          daily[daily.length - 1]?.views
         );
 
-
-      if(latestViews === null){
-        return;
-      }
-
-
-      /*
-        同じDAYまでデータが存在する
-        他動画の同日再生数を集める
-      */
-
-      const comparisonValues =
-        Object.entries(
-          analyticsVideos
-        )
-          .filter(
-            ([otherId]) =>
-              otherId !== videoId
-          )
-          .map(
-            ([, otherVideo]) => {
-
-              const otherDaily =
-                Array.isArray(
-                  otherVideo?.daily
-                )
-                  ? otherVideo.daily
-                  : [];
-
-
-              if(
-                otherDaily.length <
-                currentDay
-              ){
-                return null;
-              }
-
-
-              return getValidHomeNumber(
-                otherDaily[
-                  currentDay - 1
-                ]?.views
-              );
-
-            }
-          )
-          .filter(
-            value =>
-              value !== null
+      const previousSevenDays =
+        daily
+          .slice(-8, -1)
+          .map(row =>
+            getValidHomeNumber(row?.views)
           );
 
-
-      /*
-        比較対象が少なすぎる場合は
-        TRENDING判定しない
-      */
-
       if(
-        comparisonValues.length < 3
+        latestViews === null ||
+        previousSevenDays.some(value => value === null)
       ){
         return;
       }
 
-
-      const average =
-        comparisonValues.reduce(
-          (sum, value) =>
-            sum + value,
+      const previousAverage =
+        previousSevenDays.reduce(
+          (sum, value) => sum + value,
           0
-        ) /
-        comparisonValues.length;
-
-
-      if(average <= 0){
-        return;
-      }
-
-
-      const ratio =
-        latestViews /
-        average;
-
+        ) / previousSevenDays.length;
 
       /*
-        平均の1.5倍以上だけ
-        TRENDING候補
+        比較元が0回だと増加率を定義できないため除外。
       */
-
-      if(ratio < 1.5){
+      if(previousAverage <= 0){
         return;
       }
 
+      const growthRate =
+        ((latestViews - previousAverage) / previousAverage) * 100;
+
+      /*
+        直前7日平均より100%以上増加した動画を候補にする。
+      */
+      if(growthRate < 100){
+        return;
+      }
 
       const rootVideo =
-        Array.isArray(
-          HOME_DATA?.videos
-        )
+        Array.isArray(HOME_DATA?.videos)
           ? HOME_DATA.videos.find(
-              item =>
-                item.id === videoId
+              item => String(item.id) === String(videoId)
             )
           : null;
-
 
       const currentViews =
         getValidHomeNumber(
           rootVideo?.viewCount
         );
 
-
       candidates.push({
 
-        id:
-          videoId,
+        id: videoId,
 
         title:
           rootVideo?.title ||
@@ -419,16 +343,16 @@ function renderHomeTrending(){
 
         currentViews,
 
-        increase:
-          latestViews,
+        latestViews,
 
-        ratio
+        previousAverage,
+
+        growthRate
 
       });
 
     }
   );
-
 
   if(!candidates.length){
 
@@ -439,24 +363,18 @@ function renderHomeTrending(){
 
   }
 
-
   /*
-   平均との差が最大の動画を
-   1本だけ表示
+    増加率が最も高い動画を1本表示。
   */
-
   candidates.sort(
     (a,b) =>
-      b.ratio - a.ratio
+      b.growthRate - a.growthRate
   );
-
 
   const trending =
     candidates[0];
 
-
   section.hidden = false;
-
 
   container.innerHTML = `
     <article class="home-trending-card">
@@ -474,20 +392,18 @@ function renderHomeTrending(){
         </h3>
 
         <div class="home-trending-views">
-          　${
-            trending.currentViews !== null
-              ? trending.currentViews
-                  .toLocaleString("ja-JP")
-              : "—"
+          ${trending.currentViews !== null
+            ? trending.currentViews.toLocaleString("ja-JP")
+            : "—"
           } 回
         </div>
 
         <div class="home-trending-growth">
-          ↑ ${trending.increase.toLocaleString("ja-JP")} 回
+          直近1日：${trending.latestViews.toLocaleString("ja-JP")} 回
         </div>
 
         <div class="home-trending-ratio">
-          平均の ${trending.ratio.toFixed(1)}倍
+          前7日平均比 +${trending.growthRate.toFixed(1)}%
         </div>
 
       </div>
@@ -496,7 +412,6 @@ function renderHomeTrending(){
   `;
 
 }
-
 
 function getValidHomeNumber(value){
 
