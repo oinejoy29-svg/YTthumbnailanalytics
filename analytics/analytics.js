@@ -3401,7 +3401,7 @@ function getOverviewPublishedVideoCount(){
   const periodRows = getOverviewPeriodRows();
   const dates = periodRows
     .map(row => String(row?.date || "").slice(0, 10))
-    .filter(date => /^\\d{4}-\\d{2}-\\d{2}$/.test(date))
+    .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date))
     .sort();
 
   if(!dates.length){
@@ -3419,7 +3419,7 @@ function getOverviewPublishedVideoCount(){
       ""
     ).slice(0, 10);
 
-    return /^\\d{4}-\\d{2}-\\d{2}$/.test(publishedDate) &&
+    return /^\d{4}-\d{2}-\d{2}$/.test(publishedDate) &&
       publishedDate >= startDate &&
       publishedDate <= endDate;
   }).length;
