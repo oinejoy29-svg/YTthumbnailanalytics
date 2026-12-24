@@ -180,7 +180,7 @@ function detectTags(video) {
 
   const section = description.slice(contentStart, end);
   const hashtags = new Set(
-    [...section.matchAll(/#([^\\s#]+)/g)].map(match => match[1])
+    [...section.matchAll(/#([^\s#]+)/g)].map(match => match[1])
   );
 
   return MEMBERS.filter(member => hashtags.has(member));
