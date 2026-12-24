@@ -918,10 +918,10 @@ function renderHomeQuickAnalytics(){
               borderColor:"#f2c94c",
               backgroundColor:"#f2c94c",
               pointBackgroundColor:"#f2c94c",
-              pointBorderColor:"#fff",
-              pointBorderWidth:2,
+              pointBorderColor:"#f2c94c",
+              pointBorderWidth:0,
               borderWidth:3,
-              pointRadius:2,
+              pointRadius:1.5,
               pointHoverRadius:5,
               tension:.28,
               fill:false
