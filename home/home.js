@@ -92,16 +92,57 @@ async function initHome() {
    CHANNEL SUMMARY
 ========================= */
 
-const HOME_SUBSCRIBER_OVERRIDE_KEY = "joyCurrentSubscriberOverride";
+const HOME_SUBSCRIBER_ADJUSTMENTS_KEY = "joyCurrentSubscriberAdjustments";
+const HOME_LEGACY_SUBSCRIBER_OVERRIDE_KEY = "joyCurrentSubscriberOverride";
 
+function getHomeTodayJST(){
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+function getHomeSubscriberAdjustmentMap(rawCurrent){
+  let adjustments = {};
+  try {
+    const saved = localStorage.getItem(HOME_SUBSCRIBER_ADJUSTMENTS_KEY);
+    if(saved) adjustments = JSON.parse(saved) || {};
+    else {
+      const legacy = localStorage.getItem(HOME_LEGACY_SUBSCRIBER_OVERRIDE_KEY);
+      if(legacy !== null && Number.isFinite(Number(legacy))){
+        const delta = Number(legacy) - Number(rawCurrent || 0);
+        if(delta) adjustments[getHomeTodayJST()] = delta;
+        localStorage.setItem(HOME_SUBSCRIBER_ADJUSTMENTS_KEY,JSON.stringify(adjustments));
+        localStorage.removeItem(HOME_LEGACY_SUBSCRIBER_OVERRIDE_KEY);
+      }
+    }
+  } catch(error){ console.warn("Subscriber adjustments unavailable:",error); }
+  return adjustments;
+}
 function getHomeCurrentSubscriberCount(){
   const rows = Array.isArray(HOME_DATA?.subscribers) ? HOME_DATA.subscribers : [];
   const raw = Number(HOME_DATA?.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
-  try {
-    const saved = localStorage.getItem(HOME_SUBSCRIBER_OVERRIDE_KEY);
-    if (saved !== null && saved !== "" && Number.isFinite(Number(saved)) && Number(saved) >= 0) return Number(saved);
-  } catch(error) { console.warn("Subscriber override unavailable:", error); }
-  return raw;
+  const adjustments = getHomeSubscriberAdjustmentMap(raw);
+  return raw + Object.values(adjustments).reduce((sum,value)=>sum+(Number(value)||0),0);
+}
+function recordHomeSubscriberAdjustment(step){
+  const rows = Array.isArray(HOME_DATA?.subscribers) ? HOME_DATA.subscribers : [];
+  const raw = Number(HOME_DATA?.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+  const adjustments = getHomeSubscriberAdjustmentMap(raw);
+  const date = getHomeTodayJST();
+  adjustments[date] = (Number(adjustments[date])||0) + Number(step);
+  if(adjustments[date] === 0) delete adjustments[date];
+  localStorage.setItem(HOME_SUBSCRIBER_ADJUSTMENTS_KEY,JSON.stringify(adjustments));
+}
+function getHomeAdjustedSubscriberRows(rows){
+  const raw = Number(HOME_DATA?.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+  const adjustments = getHomeSubscriberAdjustmentMap(raw);
+  let cumulative = 0;
+  const adjusted = rows.map(row=>{
+    cumulative = Object.entries(adjustments).filter(([date])=>date<=row.date).reduce((sum,[,value])=>sum+(Number(value)||0),0);
+    return {...row,count:Number(row.count)+cumulative};
+  });
+  const today = getHomeTodayJST();
+  if(adjustments[today] && (!adjusted.length || adjusted.at(-1).date < today)){
+    adjusted.push({date:today,count:raw+Object.values(adjustments).reduce((sum,value)=>sum+(Number(value)||0),0)});
+  }
+  return adjusted;
 }
 
 function setupHomeSubscriberControls(){
@@ -111,8 +152,9 @@ function setupHomeSubscriberControls(){
   container.addEventListener("click", event => {
     const button = event.target.closest("[data-subscriber-step]");
     if(!button) return;
-    const next = Math.max(0, getHomeCurrentSubscriberCount() + Number(button.dataset.subscriberStep));
-    localStorage.setItem(HOME_SUBSCRIBER_OVERRIDE_KEY, String(next));
+    const step = Number(button.dataset.subscriberStep);
+    if(getHomeCurrentSubscriberCount() + step < 0) return;
+    recordHomeSubscriberAdjustment(step);
     renderHomeSummary();
     renderHomeQuickAnalytics();
     window.dispatchEvent(new CustomEvent("joySubscriberCountChanged"));
@@ -223,20 +265,14 @@ function renderHomeSummary(){
       .map(
         card => `
           <article class="home-summary-card${card.label === "現在の登録者数" ? " home-summary-subscriber" : ""}">
-            <span class="home-summary-label">
-              ${card.label}
-            </span>
-
-            <div class="home-summary-value">
-              <strong>
-                ${card.value}
-              </strong>
-
-              <span>
-                ${card.unit}
-              </span>
-            </div>
-            ${card.label === "現在の登録者数" ? '<div class="home-subscriber-controls" aria-label="登録者数を1人ずつ調整"><button type="button" class="home-subscriber-step" data-subscriber-step="-1" aria-label="登録者数を1人減らす">‹</button><button type="button" class="home-subscriber-step" data-subscriber-step="1" aria-label="登録者数を1人増やす">›</button></div>' : ""}
+            <span class="home-summary-label">${card.label}</span>
+            ${card.label === "現在の登録者数"
+              ? `<div class="home-subscriber-controls" aria-label="登録者数を1人ずつ調整">
+                  <button type="button" class="home-subscriber-step" data-subscriber-step="-1" aria-label="登録者数を1人減らす">‹</button>
+                  <strong class="home-subscriber-count">${card.value}<small>人</small></strong>
+                  <button type="button" class="home-subscriber-step" data-subscriber-step="1" aria-label="登録者数を1人増やす">›</button>
+                </div>`
+              : `<div class="home-summary-value"><strong>${card.value}</strong><span>${card.unit}</span></div>`}
           </article>
         `
       )
@@ -911,9 +947,17 @@ function renderHomeQuickAnalytics(){
     });
 
 
-  const rawCurrent = Number(HOME_DATA?.currentSubscriberCount ?? validRows.at(-1)?.count ?? 0);
-  const offset = getHomeCurrentSubscriberCount() - rawCurrent;
-  const values = displayRows.map(row => Number(row.count) + offset);
+  const adjustedRows = getHomeAdjustedSubscriberRows(validRows);
+  const rowByDate = new Map(adjustedRows.map(row => [row.date,row.count]));
+  const chartRows = getHomeAdjustedSubscriberRows(displayRows);
+  const values = chartRows.map(row => Number(row.count));
+  if(chartRows.length !== displayRows.length){
+    displayRows = chartRows;
+    labels.push(...chartRows.slice(labels.length).map(row => {
+      const parts = String(row.date).split("-");
+      return `${Number(parts[1])}/${Number(parts[2])}`;
+    }));
+  }
 
 
   if(homeQuickSubscriberChart){
