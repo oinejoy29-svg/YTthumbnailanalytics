@@ -2561,6 +2561,26 @@ body > *{
   display:none;
 }
 
+/* 1列サムネ表示のタイトルはコンパクトな1行にする */
+.video-grid .video-wide-title{
+  display:none;
+}
+
+.video-grid.view-wide .video-wide-title{
+  display:block;
+  width:100%;
+  height:16px;
+  margin-top:3px;
+  overflow:hidden;
+  color:var(--ink);
+  font-size:var(--wide-title-font-size, 12px);
+  font-weight:600;
+  line-height:16px;
+  text-align:left;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
 
 @media(max-width:768px){
 
