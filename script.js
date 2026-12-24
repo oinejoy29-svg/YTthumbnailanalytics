@@ -27,21 +27,44 @@ const [, m, d] = s.split("-");
 return `${Number(m)}/${Number(d)}`;
 };
 
-const CURRENT_SUBSCRIBER_OVERRIDE_KEY = "joyCurrentSubscriberOverride";
+const CURRENT_SUBSCRIBER_ADJUSTMENTS_KEY = "joyCurrentSubscriberAdjustments";
+const LEGACY_CURRENT_SUBSCRIBER_OVERRIDE_KEY = "joyCurrentSubscriberOverride";
+
+function getSubscriberAdjustmentMap(rawCurrent) {
+  let adjustments = {};
+  try {
+    const saved = localStorage.getItem(CURRENT_SUBSCRIBER_ADJUSTMENTS_KEY);
+    if (saved) adjustments = JSON.parse(saved) || {};
+    else {
+      const legacy = localStorage.getItem(LEGACY_CURRENT_SUBSCRIBER_OVERRIDE_KEY);
+      if (legacy !== null && Number.isFinite(Number(legacy))) {
+        const delta = Number(legacy) - Number(rawCurrent || 0);
+        if (delta) adjustments[todayJST()] = delta;
+        localStorage.setItem(CURRENT_SUBSCRIBER_ADJUSTMENTS_KEY, JSON.stringify(adjustments));
+        localStorage.removeItem(LEGACY_CURRENT_SUBSCRIBER_OVERRIDE_KEY);
+      }
+    }
+  } catch (error) { console.warn("Subscriber adjustments unavailable:", error); }
+  return adjustments;
+}
 
 function getCurrentSubscriberCount() {
-  try {
-    const saved = localStorage.getItem(CURRENT_SUBSCRIBER_OVERRIDE_KEY);
-    if (saved !== null && saved !== "") {
-      const value = Number(saved);
-      if (Number.isFinite(value) && value >= 0) return value;
-    }
-  } catch (error) {
-    console.warn("Subscriber override unavailable:", error);
-  }
   const rows = DATA.subscribers || [];
-  return Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+  const rawCurrent = Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+  const adjustments = getSubscriberAdjustmentMap(rawCurrent);
+  return rawCurrent + Object.values(adjustments).reduce((sum, value) => sum + (Number(value) || 0), 0);
 }
+
+function recordCurrentSubscriberAdjustment(step) {
+  const rows = DATA.subscribers || [];
+  const rawCurrent = Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+  const adjustments = getSubscriberAdjustmentMap(rawCurrent);
+  const date = todayJST();
+  adjustments[date] = (Number(adjustments[date]) || 0) + Number(step);
+  if (adjustments[date] === 0) delete adjustments[date];
+  localStorage.setItem(CURRENT_SUBSCRIBER_ADJUSTMENTS_KEY, JSON.stringify(adjustments));
+}
+
 
 function todayJST() {
 return new Intl.DateTimeFormat("en-CA", {
@@ -244,19 +267,26 @@ Subscriber data
 
 function sortedSubscribers() {
 const rows = applySubscriberOverrides(
-[
-...(DATA.subscribers || [])
-].sort(
-(a, b) =>
-String(a.date)
-.localeCompare(
-String(b.date)
-)
-)
+[...(DATA.subscribers || [])].sort((a, b) => String(a.date).localeCompare(String(b.date)))
 );
 const rawCurrent = Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
-const offset = getCurrentSubscriberCount() - rawCurrent;
-return rows.map(row => ({ ...row, count: Number(row.count) + offset }));
+const adjustments = getSubscriberAdjustmentMap(rawCurrent);
+let cumulativeAdjustment = 0;
+const adjusted = rows.map(row => {
+  cumulativeAdjustment += Object.entries(adjustments)
+    .filter(([date]) => date <= row.date)
+    .reduce((sum, [, value]) => sum + (Number(value) || 0), 0)
+    - (adjusted._lastAdjustment || 0);
+  adjusted._lastAdjustment = Object.entries(adjustments)
+    .filter(([date]) => date <= row.date)
+    .reduce((sum, [, value]) => sum + (Number(value) || 0), 0);
+  return { ...row, count: Number(row.count) + cumulativeAdjustment };
+});
+const today = todayJST();
+if (adjustments[today] && (!adjusted.length || adjusted.at(-1).date < today)) {
+  adjusted.push({ date: today, count: rawCurrent + Object.values(adjustments).reduce((sum, value) => sum + (Number(value) || 0), 0) });
+}
+return adjusted;
 }
 
 function latestRecord() {
@@ -5308,4 +5338,5 @@ window.addEventListener("joySubscriberCountChanged", () => {
   renderSummary();
   renderCharts();
   renderSubscriberHistory();
+  renderTrendAnalysis();
 });
