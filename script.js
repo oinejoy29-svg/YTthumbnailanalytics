@@ -283,16 +283,14 @@ const rows = applySubscriberOverrides(
 );
 const rawCurrent = Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
 const adjustments = getSubscriberAdjustmentMap(rawCurrent);
-let cumulativeAdjustment = 0;
 const adjusted = rows.map(row => {
-  cumulativeAdjustment += Object.entries(adjustments)
-    .filter(([date]) => date <= row.date)
-    .reduce((sum, [, value]) => sum + (Number(value) || 0), 0)
-    - (adjusted._lastAdjustment || 0);
-  adjusted._lastAdjustment = Object.entries(adjustments)
+  const cumulativeAdjustment = Object.entries(adjustments)
     .filter(([date]) => date <= row.date)
     .reduce((sum, [, value]) => sum + (Number(value) || 0), 0);
-  return { ...row, count: Number(row.count) + cumulativeAdjustment };
+  return {
+    ...row,
+    count: Number(row.count) + cumulativeAdjustment
+  };
 });
 const today = todayJST();
 if (adjustments[today] && (!adjusted.length || adjusted.at(-1).date < today)) {
