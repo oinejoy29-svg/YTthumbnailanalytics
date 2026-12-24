@@ -4173,378 +4173,177 @@ function renderTrendAnalysis() {
    Thumbnail collage
 ========================================================= */
 
-function openCollage() {
-  $("collageModal")
-    .classList
-    .add("open");
+let collageFormat = "paged";
+let collageSort = "oldest";
+let collageIncludePreviews = false;
+let collagePreviewUrls = [];
 
-  $("collageModal")
-    .setAttribute(
-      "aria-hidden",
-      "false"
+function clearCollagePreviewUrls() {
+  collagePreviewUrls.forEach(url => URL.revokeObjectURL(url));
+  collagePreviewUrls = [];
+}
+
+async function getCollageItems() {
+  const videos = (DATA.videos || []).map(video => ({
+    ...video,
+    _kind: "video",
+    _date: String(video.date || ""),
+    _tags: Array.isArray(video.tags) ? video.tags : detectTags(video)
+  }));
+
+  let previews = [];
+  if (collageIncludePreviews && typeof window.getVideoPreviewsForCollection === "function") {
+    try {
+      previews = await window.getVideoPreviewsForCollection();
+    } catch (error) {
+      console.warn("Preview collection data unavailable:", error);
+    }
+  }
+
+  const previewItems = previews.map(preview => {
+    const url = URL.createObjectURL(preview.image);
+    collagePreviewUrls.push(url);
+    return {
+      ...preview,
+      thumbnail: url,
+      _kind: "preview",
+      _date: new Date(Number(preview.createdAt || 0)).toISOString(),
+      _tags: Array.isArray(preview.tags) ? preview.tags : []
+    };
+  });
+
+  const tag = $("collageMember")?.value || "";
+  const items = [...videos, ...previewItems].filter(item =>
+    !tag || item._tags.includes(tag)
+  );
+
+  const dateSort = (a, b) => a._date.localeCompare(b._date);
+  if (collageSort === "popular") {
+    items.sort((a, b) =>
+      Number(b.viewCount || 0) - Number(a.viewCount || 0) ||
+      dateSort(a, b)
     );
+  } else if (collageSort === "member") {
+    const group = item => {
+      const tags = item._tags || [];
+      if (tags.length !== 1) return 0;
+      const index = MEMBERS.indexOf(tags[0]);
+      return index < 0 ? MEMBERS.length + 1 : index + 1;
+    };
+    items.sort((a, b) => group(a) - group(b) || dateSort(a, b));
+  } else {
+    items.sort(dateSort);
+  }
+  return items;
+}
 
-  buildCollagePages();
+function getCollageLayout(count) {
+  if (collageFormat === "paged") return { columns: 10, capacity: 100 };
+  const columns = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, count))));
+  return { columns, capacity: Math.max(1, count) };
+}
+
+function openCollage() {
+  $("collageModal").classList.add("open");
+  $("collageModal").setAttribute("aria-hidden", "false");
+  collageFormat = "paged";
+  collageSort = "oldest";
+  collageIncludePreviews = false;
+  $("collageFormat").value = collageFormat;
+  $("collageSort").value = collageSort;
+  $("collageIncludePreviews").checked = false;
+  $("collageMember").value = "";
+  refreshCollage();
 }
 
 function closeCollage() {
-  $("collageModal")
-    .classList
-    .remove("open");
-
-  $("collageModal")
-    .setAttribute(
-      "aria-hidden",
-      "true"
-    );
+  $("collageModal").classList.remove("open");
+  $("collageModal").setAttribute("aria-hidden", "true");
+  clearCollagePreviewUrls();
 }
 
-function buildCollagePages() {
-  const pages =
-    Math.max(
-      1,
-      Math.ceil(
-        DATA.videos.length /
-        100
-      )
-    );
+async function refreshCollage(page = 0) {
+  clearCollagePreviewUrls();
+  const items = await getCollageItems();
+  const layout = getCollageLayout(items.length);
+  const pages = collageFormat === "paged"
+    ? Math.max(1, Math.ceil(items.length / 100))
+    : 1;
+  const pageButtons = Array.from({ length: pages }, (_, index) => {
+    const start = collageFormat === "paged" ? index * 100 + 1 : 1;
+    const end = collageFormat === "paged"
+      ? Math.min((index + 1) * 100, items.length)
+      : items.length;
+    return `<button class="page-btn ${index === page ? "active" : ""}" data-page="${index}" type="button">${start}～${end}</button>`;
+  }).join("");
+  $("collagePages").innerHTML = pageButtons || '<span class="collage-empty">対象動画はありません</span>';
+  $("collagePages").querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click", () => refreshCollage(Number(button.dataset.page)));
+  });
 
-  $("collagePages")
-    .innerHTML =
-    Array.from(
-      {
-        length:
-          pages
-      },
-
-      (_, index) => `
-        <button
-          class="page-btn ${index === 0 ? "active" : ""}"
-          data-page="${index}"
-        >
-          ${index * 100 + 1}〜${Math.min(
-            (index + 1) * 100,
-            DATA.videos.length
-          )}
-        </button>
-      `
-    )
-      .join("");
-
-  document
-    .querySelectorAll(
-      ".page-btn"
-    )
-    .forEach(
-      button => {
-        button.onclick =
-          () =>
-            renderCollage(
-              Number(
-                button.dataset.page
-              )
-            );
-      }
-    );
-
-  renderCollage(0);
-}
-
-function renderCollage(
-  page
-) {
-  document
-    .querySelectorAll(
-      ".page-btn"
-    )
-    .forEach(
-      button => {
-        button.classList.toggle(
-          "active",
-          Number(
-            button.dataset.page
-          ) === page
-        );
-      }
-    );
-
-  const list =
-    DATA.videos
-      .slice()
-      .sort(
-        (a, b) =>
-          String(a.date)
-            .localeCompare(
-              String(b.date)
-            )
-      )
-      .slice(
-        page * 100,
-        page * 100 +
-          100
-      );
-
-  $("collageGrid")
-    .innerHTML =
-    Array.from(
-      {
-        length: 100
-      },
-
-      (_, index) =>
-        list[index]
-          ? `
-            <img
-              src="${escapeHtml(list[index].thumbnail)}"
-              alt=""
-              crossorigin="anonymous"
-            >
-          `
-          : `
-            <div
-              style="
-                aspect-ratio:16/9;
-                background:#fff
-              "
-            ></div>
-          `
-    )
-      .join("");
-
-  $("downloadCollage")
-    .dataset.page =
-    page;
+  const startIndex = collageFormat === "paged" ? page * 100 : 0;
+  const visible = items.slice(startIndex, startIndex + layout.capacity);
+  const cells = collageFormat === "paged" ? 100 : layout.capacity;
+  $("collageGrid").style.setProperty("--collage-columns", layout.columns);
+  $("collageGrid").innerHTML = Array.from({ length: cells }, (_, index) => {
+    const item = visible[index];
+    return item
+      ? `<img src="${escapeHtml(item.thumbnail || "")}" alt="" loading="lazy" crossorigin="anonymous" title="${escapeHtml(item.title || "")}">`
+      : '<div class="collage-empty-cell" aria-hidden="true"></div>';
+  }).join("");
+  $("downloadCollage").dataset.page = page;
+  $("downloadCollage").dataset.start = startIndex;
+  $("downloadCollage").dataset.columns = layout.columns;
+  $("downloadCollage").dataset.total = items.length;
+  $("collageNote").textContent = `全${fmt(items.length)}本を対象に表示中。空きセルは白のままです。`;
 }
 
 async function downloadCollage() {
-  const page =
-    Number(
-      $("downloadCollage")
-        .dataset.page ||
-      0
-    );
+  const items = await getCollageItems();
+  const page = Number($("downloadCollage").dataset.page || 0);
+  const start = collageFormat === "paged" ? page * 100 : 0;
+  const list = items.slice(start, start + (collageFormat === "paged" ? 100 : items.length));
+  if (!list.length) return;
 
-  const list =
-    DATA.videos
-      .slice()
-      .sort(
-        (a, b) =>
-          String(a.date)
-            .localeCompare(
-              String(b.date)
-            )
-      )
-      .slice(
-        page * 100,
-        page * 100 +
-          100
-      );
+  const cellW = 320;
+  const cellH = 180;
+  const columns = collageFormat === "paged" ? 10 : getCollageLayout(items.length).columns;
+  const rows = Math.ceil(list.length / columns);
+  const canvas = document.createElement("canvas");
+  canvas.width = cellW * columns;
+  canvas.height = cellH * rows;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  if (
-    !list.length
-  ) {
-    return;
-  }
-
-  const cellW =
-    320;
-    const cellH =
-    180;
-
-  const columns =
-    10;
-
-  const rows =
-    Math.ceil(
-      list.length /
-      columns
-    );
-
-  const canvas =
-    document.createElement(
-      "canvas"
-    );
-
-  canvas.width =
-    cellW *
-    columns;
-
-  canvas.height =
-    cellH *
-    rows;
-
-  const ctx =
-    canvas.getContext(
-      "2d"
-    );
-
-  ctx.fillStyle =
-    "#fff";
-
-  ctx.fillRect(
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
-
-  function drawImageCover(
-    ctx,
-    img,
-    x,
-    y,
-    width,
-    height
-  ) {
-    const imageRatio =
-      img.naturalWidth /
-      img.naturalHeight;
-
-    const cellRatio =
-      width /
-      height;
-
-    let sx =
-      0;
-
-    let sy =
-      0;
-
-    let sourceWidth =
-      img.naturalWidth;
-
-    let sourceHeight =
-      img.naturalHeight;
-
-    if (
-      imageRatio >
-      cellRatio
-    ) {
-      sourceWidth =
-        img.naturalHeight *
-        cellRatio;
-
-      sx =
-        (
-          img.naturalWidth -
-          sourceWidth
-        ) /
-        2;
-    } else if (
-      imageRatio <
-      cellRatio
-    ) {
-      sourceHeight =
-        img.naturalWidth /
-        cellRatio;
-
-      sy =
-        (
-          img.naturalHeight -
-          sourceHeight
-        ) /
-        2;
-    }
-
-    ctx.drawImage(
-      img,
-      sx,
-      sy,
-      sourceWidth,
-      sourceHeight,
-      x,
-      y,
-      width,
-      height
-    );
-  }
-
-  for (
-    let i = 0;
-    i < list.length;
-    i++
-  ) {
+  for (let i = 0; i < list.length; i++) {
     try {
-      const img =
-        await loadImage(
-          list[i].thumbnail
-        );
-
-      const x =
-        (
-          i %
-          columns
-        ) *
-        cellW;
-
-      const y =
-        Math.floor(
-          i /
-          columns
-        ) *
-        cellH;
-
-      drawImageCover(
-        ctx,
-        img,
-        x,
-        y,
-        cellW,
-        cellH
-      );
-
-    } catch (
-      error
-    ) {
-      console.warn(
-        "thumbnail skipped",
-        list[i].thumbnail
-      );
+      const img = await loadImage(list[i].thumbnail);
+      const imageRatio = img.naturalWidth / img.naturalHeight;
+      const cellRatio = cellW / cellH;
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (imageRatio > cellRatio) {
+        sw = img.naturalHeight * cellRatio;
+        sx = (img.naturalWidth - sw) / 2;
+      } else if (imageRatio < cellRatio) {
+        sh = img.naturalWidth / cellRatio;
+        sy = (img.naturalHeight - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, (i % columns) * cellW, Math.floor(i / columns) * cellH, cellW, cellH);
+    } catch (error) {
+      console.warn("thumbnail skipped", list[i].title);
     }
   }
 
-  canvas.toBlob(
-    blob => {
-      if (
-        !blob
-      ) {
-        return;
-      }
-
-      const a =
-        document.createElement(
-          "a"
-        );
-
-      const url =
-        URL.createObjectURL(
-          blob
-        );
-
-      a.href =
-        url;
-
-      a.download =
-        `thumbnail-collection-${page * 100 + 1}-${Math.min(
-          page * 100 +
-          list.length,
-          DATA.videos.length
-        )}.png`;
-
-      a.click();
-
-      setTimeout(
-        () => {
-          URL.revokeObjectURL(
-            url
-          );
-        },
-        1000
-      );
-
-    },
-    "image/png"
-  );
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `thumbnail-collection-${start + 1}-${start + list.length}.png`;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, "image/png");
 }
 
 function loadImage(src) {
@@ -5286,13 +5085,16 @@ $("tagEditModal")
     }
   );
 
-  $("openCollage")
-    .onclick =
-    openCollage;
-
-  $("downloadCollage")
-    .onclick =
-    downloadCollage;
+  $("openCollage").onclick = openCollage;
+  $("downloadCollage").onclick = downloadCollage;
+  ["collageFormat", "collageSort", "collageMember", "collageIncludePreviews"].forEach(id => {
+    $(id)?.addEventListener("change", event => {
+      if (id === "collageFormat") collageFormat = event.target.value;
+      if (id === "collageSort") collageSort = event.target.value;
+      if (id === "collageIncludePreviews") collageIncludePreviews = event.target.checked;
+      refreshCollage(0);
+    });
+  });
 }
 
 init();
