@@ -273,74 +273,61 @@
     const grid = $p("videoGrid");
     const sort = $p("sortSelect")?.value;
     const tag = $p("tagSelect")?.value;
-
     if (!grid) return;
 
-    grid.querySelectorAll(
-      ".video-card-preview"
-    ).forEach(card => card.remove());
-
+    grid.querySelectorAll(".video-card-preview").forEach(card => card.remove());
     clearImageUrls();
 
-    // プレビューは新着順・全メンバー時のみ表示。
-    if (sort !== "newest" || tag) return;
+    const sorted = previews.filter(preview =>
+      !tag || (Array.isArray(preview.tags) ? preview.tags : []).includes(tag)
+    ).slice();
 
-    const sorted = [...previews].sort(
-      (a, b) => b.createdAt - a.createdAt
-    );
+    sorted.sort((a, b) => {
+      if (sort === "oldest") return Number(a.createdAt || 0) - Number(b.createdAt || 0);
+      if (sort === "popular") return 0;
+      return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+    });
 
     const fragment = document.createDocumentFragment();
-
     for (const preview of sorted) {
       const url = URL.createObjectURL(preview.image);
       imageUrls.push(url);
-
       const card = document.createElement("article");
-
       card.className = "video-card video-card-preview";
       card.tabIndex = 0;
       card.setAttribute("role", "button");
-      card.setAttribute(
-        "aria-label",
-        "プレビューを編集"
-      );
-
+      card.setAttribute("aria-label", "プレビューを編集");
       card.innerHTML = `
-        <span class="video-status-sticker video-status-preview">
-          PREVIEW
-        </span>
-
+        <span class="video-status-sticker video-status-preview">PREVIEW</span>
         <img src="${url}" alt="" loading="lazy">
-
         <div class="video-info">
-          <div class="video-title">
-            ${escapeText(preview.title)}
-          </div>
-
-          <div class="video-meta">
-            <span class="preview-card-note">
-              未投稿・編集する
-            </span>
-          </div>
-        </div>
-      `;
-
+          <div class="video-title">${escapeText(preview.title)}</div>
+          <div class="video-meta"><span class="preview-card-note">未投稿・編集する</span></div>
+        </div>`;
       const open = () => openEditor(preview.id);
-
       card.addEventListener("click", open);
-
       card.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           open();
         }
       });
-
       fragment.appendChild(card);
     }
-
     grid.prepend(fragment);
   }
+
+  window.getVideoPreviewsForCollection = async () => {
+    if (!db) return [];
+    await loadPreviews();
+    return previews.map(item => ({
+      id: item.id,
+      title: item.title,
+      image: item.image,
+      createdAt: item.createdAt,
+      tags: Array.isArray(item.tags) ? item.tags : []
+    }));
+  };
 
   /* ---------- Modal ---------- */
 
@@ -392,6 +379,17 @@
 
     $p("deleteVideoPreview").hidden = !preview;
 
+    const tagChoices = $p("videoPreviewTagChoices");
+    if (tagChoices) {
+      const selectedTags = new Set(Array.isArray(preview?.tags) ? preview.tags : []);
+      tagChoices.innerHTML = MEMBERS.map(member => `
+        <button type="button" class="tag-edit-choice ${selectedTags.has(member) ? "selected" : ""}" data-member="${escapeText(member)}">${escapeText(member)}</button>
+      `).join("");
+      tagChoices.querySelectorAll(".tag-edit-choice").forEach(button => {
+        button.addEventListener("click", () => button.classList.toggle("selected"));
+      });
+    }
+
     showImage(preview?.image || null);
     showError("");
 
@@ -442,6 +440,9 @@
         title,
         image,
         hash,
+        tags: [...($p("videoPreviewTagChoices")?.querySelectorAll(".tag-edit-choice.selected") || [])]
+          .map(button => button.dataset.member)
+          .filter(Boolean),
         createdAt: existing?.createdAt || Date.now(),
         knownVideoIds: existing?.knownVideoIds ||
           getVideos().map(video => String(video.id))
