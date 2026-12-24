@@ -4227,9 +4227,15 @@ async function getCollageItems() {
   } else if (collageSort === "member") {
     const group = item => {
       const tags = item._tags || [];
-      if (tags.length !== 1) return 0;
-      const index = MEMBERS.indexOf(tags[0]);
-      return index < 0 ? MEMBERS.length + 1 : index + 1;
+      if (!tags.length) return 0;
+
+      // 複数タグの場合は、MEMBERS配列で最も前にあるメンバーのグループへ。
+      const memberIndexes = tags
+        .map(tag => MEMBERS.indexOf(tag))
+        .filter(index => index >= 0);
+
+      if (!memberIndexes.length) return MEMBERS.length + 1;
+      return Math.min(...memberIndexes) + 1;
     };
     items.sort((a, b) => group(a) - group(b) || dateSort(a, b));
   } else {
