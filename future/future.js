@@ -345,34 +345,84 @@ function normalizeData() {
 }
 
 
+const FUTURE_SUBSCRIBER_ADJUSTMENTS_KEY =
+  "joyCurrentSubscriberAdjustments";
+
+
+function getFutureSubscriberAdjustments() {
+  try {
+    const saved = localStorage.getItem(
+      FUTURE_SUBSCRIBER_ADJUSTMENTS_KEY
+    );
+    const parsed = saved ? JSON.parse(saved) : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed
+      : {};
+  } catch (error) {
+    console.warn("Future subscriber adjustments unavailable:", error);
+    return {};
+  }
+}
+
+
+function rawCurrentSubscribers() {
+  const rows = DATA.subscribers || [];
+  return Number(
+    DATA.currentSubscriberCount ??
+    rows.at(-1)?.count ??
+    0
+  );
+}
+
+
 function subscribers() {
+  const rows = DATA.subscribers || [];
+  const adjustments = getFutureSubscriberAdjustments();
+  let cumulativeAdjustment = 0;
 
-  return DATA.subscribers;
+  const adjusted = rows.map(row => {
+    cumulativeAdjustment = Object.entries(adjustments)
+      .filter(([date]) => date <= row.date)
+      .reduce((sum, [, value]) => sum + (Number(value) || 0), 0);
 
+    return {
+      ...row,
+      count: Number(row.count || 0) + cumulativeAdjustment
+    };
+  });
+
+  const today = todayJST();
+  if (adjustments[today] && (!adjusted.length || adjusted.at(-1).date < today)) {
+    adjusted.push({
+      date: today,
+      count: rawCurrentSubscribers() +
+        Object.values(adjustments).reduce(
+          (sum, value) => sum + (Number(value) || 0),
+          0
+        )
+    });
+  }
+
+  return adjusted;
 }
 
 
 function latestSubscriber() {
-
   return (
     subscribers()
       .at(-1) ||
     null
   );
-
 }
 
 
 function currentSubscribers() {
+  const adjustments = getFutureSubscriberAdjustments();
+  const adjustmentTotal = Object.values(adjustments)
+    .reduce((sum, value) => sum + (Number(value) || 0), 0);
 
-  return Number(
-    DATA.currentSubscriberCount ??
-    latestSubscriber()?.count ??
-    0
-  );
-
+  return rawCurrentSubscribers() + adjustmentTotal;
 }
-
 
 
 /* =========================================================
@@ -709,6 +759,11 @@ function processGoalState() {
   const state =
     loadGoalState();
 
+  const current =
+    currentSubscribers();
+
+  const rawCurrent =
+    rawCurrentSubscribers();
 
   if (
     state &&
@@ -716,20 +771,22 @@ function processGoalState() {
     Number.isFinite(Number(state.startCount)) &&
     Number.isFinite(Number(state.fixedPace))
   ) {
+    /*
+      手動調整が入った場合、または保存済み目標を
+      すでに超えている場合は、調整後の人数を起点に
+      次の100人単位の目標と到達予測を再計算する。
+      元のdata.jsonや保存済み予測値は変更しない。
+    */
+    if (current !== rawCurrent || current >= Number(state.target)) {
+      return createGoalState();
+    }
 
     return state;
-
   }
 
-
   /*
-    古いdata.jsonを開いた直後など、
     backend側の固定予測がまだ無い場合だけ
-    一時表示用に計算する。
-
-    この値は保存しない。
-    GitHub Actions実行後はdata.jsonの固定値が
-    唯一の正しい予測になる。
+    一時表示用に計算する。この値は保存しない。
   */
   return createGoalState();
 
