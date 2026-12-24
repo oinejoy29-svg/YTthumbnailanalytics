@@ -305,6 +305,35 @@ def get_all_video_ids(
 # Videos
 # =========================================================
 
+def detect_member_tags_from_description(description):
+    """
+    #ニアジョイ と #ニアリーイコールジョイ の間にある
+    メンバー名ハッシュタグだけを自動タグとして採用する。
+    """
+    description = str(description or "")
+
+    start_marker = "#ニアジョイ"
+    end_marker = "#ニアリーイコールジョイ"
+
+    start = description.find(start_marker)
+    if start < 0:
+        return []
+
+    start += len(start_marker)
+    end = description.find(end_marker, start)
+    if end < 0:
+        return []
+
+    target_section = description[start:end]
+    hashtags = set(re.findall(r"#([^\\s#]+)", target_section))
+
+    return [
+        member
+        for member in MEMBERS
+        if member in hashtags
+    ]
+
+
 def get_all_videos(
     uploads_playlist_id,
 ):
@@ -365,9 +394,7 @@ def get_all_videos(
                 )
             )
 
-            # メンバータグは動画タイトルだけから自動検知する。
-            # 概要欄に名前が書かれていてもタグには含めない。
-            text_for_tags = title
+            description = snippet.get("description", "")
 
             thumbnails = (
                 snippet.get(
@@ -404,6 +431,9 @@ def get_all_videos(
 
                 "title":
                     title,
+
+                "description":
+                    description,
 
                 "date":
                     published_at[:10],
@@ -449,13 +479,10 @@ def get_all_videos(
                         )
                     ),
 
-                "tags": [
-                    member
-                    for member
-                    in MEMBERS
-                    if member
-                    in text_for_tags
-                ],
+                "tags":
+                    detect_member_tags_from_description(
+                        description
+                    ),
 
                 # 7日判定用
                 "publishedAt":
