@@ -7,6 +7,7 @@ on:
     paths:
       - "analytics/reporting_setup.py"
       - ".github/workflows/reach-incremental-test.yml"
+      - "tests/test_reporting_setup_incremental.py"
 
 permissions:
   contents: read
@@ -23,6 +24,8 @@ jobs:
           python-version: "3.12"
       - name: Compile changed script
         run: python -m py_compile analytics/reporting_setup.py
+      - name: Run mocked end-to-end tests
+        run: python -m unittest discover -s tests -p "test_reporting_setup_incremental.py" -v
       - name: Check incremental safeguards exist
         run: |
           python - <<'PY'
