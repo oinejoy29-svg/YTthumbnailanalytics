@@ -671,3 +671,17 @@
   }
 
 }
+
+
+/* Mobile home summary: subscriber count first, two compact cards below. */
+@media (max-width:768px){
+  .home-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .home-summary-subscriber{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:12px;}
+  .home-summary-subscriber .home-summary-label{grid-column:1 / -1;grid-row:1;}
+  .home-summary-subscriber .home-summary-value{grid-column:1;grid-row:2;align-items:baseline;}
+  .home-summary-subscriber .home-summary-value strong{font-size:clamp(26px,7vw,34px);white-space:nowrap;}
+  .home-summary-subscriber .home-summary-value span{font-size:13px;}
+  .home-subscriber-controls{grid-column:2;grid-row:2;display:flex;gap:8px;align-items:center;}
+  .home-subscriber-step{width:38px;height:38px;padding:0;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:27px;font-weight:800;line-height:1;}
+  .home-subscriber-step:active{background:var(--yellow);transform:translateY(1px);}
+}
