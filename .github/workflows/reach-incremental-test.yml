@@ -2,6 +2,13 @@ name: Reach incremental change safety test
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - maintenance/incremental-reach-report-download
+    paths:
+      - "analytics/reporting_setup.py"
+      - ".github/workflows/reach-incremental-test.yml"
+      - "tests/**"
 
 permissions:
   contents: read
