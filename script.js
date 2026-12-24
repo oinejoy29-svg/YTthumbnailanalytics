@@ -167,11 +167,23 @@ const VIDEO_TAG_OVERRIDES_KEY =
 
 
 function detectTags(video) {
-  return MEMBERS.filter(
-    member =>
-      String(video.title || "")
-        .includes(member)
+  const description = String(video.description || "");
+  const startMarker = "#ニアジョイ";
+  const endMarker = "#ニアリーイコールジョイ";
+
+  const start = description.indexOf(startMarker);
+  if (start < 0) return [];
+
+  const contentStart = start + startMarker.length;
+  const end = description.indexOf(endMarker, contentStart);
+  if (end < 0) return [];
+
+  const section = description.slice(contentStart, end);
+  const hashtags = new Set(
+    [...section.matchAll(/#([^\\s#]+)/g)].map(match => match[1])
   );
+
+  return MEMBERS.filter(member => hashtags.has(member));
 }
 
 
