@@ -739,40 +739,40 @@
 
 
       <div class="collage-controls">
-        <label>表示形式
-          <select id="collageFormat">
-            <option value="paged">100枚ずつの一覧</option>
-            <option value="compact">余白を抑えた一覧</option>
-          </select>
-        </label>
-        <label>並び替え
-          <select id="collageSort">
-            <option value="oldest" selected>古い順</option>
-            <option value="popular">人気順</option>
-            <option value="member">メンバー順</option>
-          </select>
-        </label>
-        <label>メンバー
-          <select id="collageMember">
-            <option value="">すべてのメンバー</option>
-            <option value="逢田珠里依">逢田珠里依</option>
-            <option value="天野香乃愛">天野香乃愛</option>
-            <option value="市原愛弓">市原愛弓</option>
-            <option value="江角怜音">江角怜音</option>
-            <option value="大信田美月">大信田美月</option>
-            <option value="大西葵">大西葵</option>
-            <option value="小澤愛実">小澤愛実</option>
-            <option value="髙橋舞">髙橋舞</option>
-            <option value="藤沢莉子">藤沢莉子</option>
-            <option value="村山結香">村山結香</option>
-            <option value="山田杏佳">山田杏佳</option>
-            <option value="山野愛月">山野愛月</option>
-          </select>
-        </label>
-        <label class="collage-preview-toggle">
-          <input id="collageIncludePreviews" type="checkbox">
-          プレビュー動画を含める
-        </label>
+        <div class="custom-select collage-custom-select" id="collageFormat">
+  <button class="custom-select-trigger" id="collageFormatTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="collageFormatLabel">100枚ずつの一覧</span><span class="custom-select-arrow" aria-hidden="true">⌄</span></button>
+  <div class="custom-select-menu" id="collageFormatMenu" role="listbox" aria-label="表示形式">
+    <button type="button" data-value="paged" class="selected">100枚ずつの一覧</button>
+    <button type="button" data-value="compact" class="">余白を抑えた一覧</button>
+  </div>
+</div>
+        <div class="custom-select collage-custom-select" id="collageSort">
+  <button class="custom-select-trigger" id="collageSortTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="collageSortLabel">古い順</span><span class="custom-select-arrow" aria-hidden="true">⌄</span></button>
+  <div class="custom-select-menu" id="collageSortMenu" role="listbox" aria-label="並び替え">
+    <button type="button" data-value="oldest" class="selected">古い順</button>
+    <button type="button" data-value="popular" class="">人気順</button>
+    <button type="button" data-value="member" class="">メンバー順</button>
+  </div>
+</div>
+        <div class="custom-select collage-custom-select" id="collageMember">
+  <button class="custom-select-trigger" id="collageMemberTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="collageMemberLabel">すべてのメンバー</span><span class="custom-select-arrow" aria-hidden="true">⌄</span></button>
+  <div class="custom-select-menu" id="collageMemberMenu" role="listbox" aria-label="メンバー">
+    <button type="button" data-value="" class="selected">すべてのメンバー</button>
+    <button type="button" data-value="逢田珠里依" class="">逢田珠里依</button>
+    <button type="button" data-value="天野香乃愛" class="">天野香乃愛</button>
+    <button type="button" data-value="市原愛弓" class="">市原愛弓</button>
+    <button type="button" data-value="江角怜音" class="">江角怜音</button>
+    <button type="button" data-value="大信田美月" class="">大信田美月</button>
+    <button type="button" data-value="大西葵" class="">大西葵</button>
+    <button type="button" data-value="小澤愛実" class="">小澤愛実</button>
+    <button type="button" data-value="髙橋舞" class="">髙橋舞</button>
+    <button type="button" data-value="藤沢莉子" class="">藤沢莉子</button>
+    <button type="button" data-value="村山結香" class="">村山結香</button>
+    <button type="button" data-value="山田杏佳" class="">山田杏佳</button>
+    <button type="button" data-value="山野愛月" class="">山野愛月</button>
+  </div>
+</div>
+        <label class="collage-preview-toggle"><input id="collageIncludePreviews" type="checkbox"><span>プレビュー動画を含める</span></label>
       </div>
 
       <div class="collage-toolbar">
