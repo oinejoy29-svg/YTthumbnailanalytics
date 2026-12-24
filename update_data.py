@@ -325,7 +325,7 @@ def detect_member_tags_from_description(description):
         return []
 
     target_section = description[start:end]
-    hashtags = set(re.findall(r"#([^\\s#]+)", target_section))
+    hashtags = set(re.findall(r"#([^\s#]+)", target_section))
 
     return [
         member
