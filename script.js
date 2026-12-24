@@ -4177,6 +4177,7 @@ let collageFormat = "paged";
 let collageSort = "oldest";
 let collageIncludePreviews = false;
 let collagePreviewUrls = [];
+let collageRenderToken = 0;
 
 function clearCollagePreviewUrls() {
   collagePreviewUrls.forEach(url => URL.revokeObjectURL(url));
@@ -4212,7 +4213,7 @@ async function getCollageItems() {
     };
   });
 
-  const tag = $("collageMember")?.value || "";
+  const tag = $("collageMember")?.querySelector(".custom-select-menu button.selected")?.dataset.value || "";
   const items = [...videos, ...previewItems].filter(item =>
     !tag || item._tags.includes(tag)
   );
@@ -4249,11 +4250,12 @@ function openCollage() {
   collageFormat = "paged";
   collageSort = "oldest";
   collageIncludePreviews = false;
-  $("collageFormat").value = collageFormat;
-  $("collageSort").value = collageSort;
+  setCollageSelect("collageFormat", collageFormat);
+  setCollageSelect("collageSort", collageSort);
+  setCollageSelect("collageMember", "");
   $("collageIncludePreviews").checked = false;
-  $("collageMember").value = "";
-  refreshCollage();
+  $("collageIncludePreviews").checked = false;
+  refreshCollage(0);
 }
 
 function closeCollage() {
@@ -4262,19 +4264,35 @@ function closeCollage() {
   clearCollagePreviewUrls();
 }
 
+function setCollageSelect(id, value) {
+  const root = $(id);
+  if (!root) return;
+  const selected = root.querySelector(`button[data-value="${CSS.escape(value)}"]`);
+  root.querySelector(`.custom-select-trigger span[id$="Label"]`).textContent =
+    selected?.textContent.trim() || "";
+  root.querySelectorAll(".custom-select-menu button").forEach(button => {
+    button.classList.toggle("selected", button === selected);
+  });
+}
+
 async function refreshCollage(page = 0) {
+  const token = ++collageRenderToken;
   clearCollagePreviewUrls();
   const items = await getCollageItems();
+  if (token !== collageRenderToken) {
+    clearCollagePreviewUrls();
+    return;
+  }
+
   const layout = getCollageLayout(items.length);
   const pages = collageFormat === "paged"
     ? Math.max(1, Math.ceil(items.length / 100))
     : 1;
+  page = Math.min(page, pages - 1);
   const pageButtons = Array.from({ length: pages }, (_, index) => {
-    const start = collageFormat === "paged" ? index * 100 + 1 : 1;
-    const end = collageFormat === "paged"
-      ? Math.min((index + 1) * 100, items.length)
-      : items.length;
-    return `<button class="page-btn ${index === page ? "active" : ""}" data-page="${index}" type="button">${start}～${end}</button>`;
+    const first = collageFormat === "paged" ? index * 100 + 1 : 1;
+    const last = collageFormat === "paged" ? Math.min((index + 1) * 100, items.length) : items.length;
+    return `<button class="page-btn ${index === page ? "active" : ""}" data-page="${index}" type="button">${first}～${last}</button>`;
   }).join("");
   $("collagePages").innerHTML = pageButtons || '<span class="collage-empty">対象動画はありません</span>';
   $("collagePages").querySelectorAll("[data-page]").forEach(button => {
@@ -4283,7 +4301,7 @@ async function refreshCollage(page = 0) {
 
   const startIndex = collageFormat === "paged" ? page * 100 : 0;
   const visible = items.slice(startIndex, startIndex + layout.capacity);
-  const cells = collageFormat === "paged" ? 100 : layout.capacity;
+  const cells = collageFormat === "paged" ? 100 : visible.length;
   $("collageGrid").style.setProperty("--collage-columns", layout.columns);
   $("collageGrid").innerHTML = Array.from({ length: cells }, (_, index) => {
     const item = visible[index];
@@ -4291,11 +4309,12 @@ async function refreshCollage(page = 0) {
       ? `<img src="${escapeHtml(item.thumbnail || "")}" alt="" loading="lazy" crossorigin="anonymous" title="${escapeHtml(item.title || "")}">`
       : '<div class="collage-empty-cell" aria-hidden="true"></div>';
   }).join("");
+
   $("downloadCollage").dataset.page = page;
   $("downloadCollage").dataset.start = startIndex;
   $("downloadCollage").dataset.columns = layout.columns;
   $("downloadCollage").dataset.total = items.length;
-  $("collageNote").textContent = `全${fmt(items.length)}本を対象に表示中。空きセルは白のままです。`;
+  $("collageNote").textContent = `${fmt(items.length)}本を表示中 · ${collageSort === "oldest" ? "古い順" : collageSort === "popular" ? "人気順" : "メンバー順"} · ${collageFormat === "paged" ? "100枚ずつ" : "全件表示"}`;
 }
 
 async function downloadCollage() {
@@ -5087,13 +5106,34 @@ $("tagEditModal")
 
   $("openCollage").onclick = openCollage;
   $("downloadCollage").onclick = downloadCollage;
-  ["collageFormat", "collageSort", "collageMember", "collageIncludePreviews"].forEach(id => {
-    $(id)?.addEventListener("change", event => {
-      if (id === "collageFormat") collageFormat = event.target.value;
-      if (id === "collageSort") collageSort = event.target.value;
-      if (id === "collageIncludePreviews") collageIncludePreviews = event.target.checked;
-      refreshCollage(0);
+  ["collageFormat", "collageSort", "collageMember"].forEach(id => {
+    const root = $(id);
+    const trigger = $(id + "Trigger");
+    const menu = $(id + "Menu");
+    trigger?.addEventListener("click", event => {
+      event.stopPropagation();
+      const opening = !root.classList.contains("open");
+      document.querySelectorAll(".collage-custom-select").forEach(item => item.classList.remove("open"));
+      if (opening) root.classList.add("open");
     });
+    menu?.querySelectorAll("button[data-value]").forEach(button => {
+      button.addEventListener("click", event => {
+        event.stopPropagation();
+        const value = button.dataset.value;
+        setCollageSelect(id, value);
+        root.classList.remove("open");
+        if (id === "collageFormat") collageFormat = value;
+        if (id === "collageSort") collageSort = value;
+        refreshCollage(0);
+      });
+    });
+  });
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".collage-custom-select").forEach(item => item.classList.remove("open"));
+  });
+  $("collageIncludePreviews").addEventListener("change", event => {
+    collageIncludePreviews = event.target.checked;
+    refreshCollage(0);
   });
 }
 
