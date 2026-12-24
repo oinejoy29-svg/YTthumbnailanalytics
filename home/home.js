@@ -71,6 +71,7 @@ async function initHome() {
     renderHomeMilestone();
     renderHomeQuickAnalytics();
     setupHomeQuickAnalytics();
+    setupHomeSubscriberControls();
 
   }
   catch(error){
@@ -90,6 +91,33 @@ async function initHome() {
 /* =========================
    CHANNEL SUMMARY
 ========================= */
+
+const HOME_SUBSCRIBER_OVERRIDE_KEY = "joyCurrentSubscriberOverride";
+
+function getHomeCurrentSubscriberCount(){
+  const rows = Array.isArray(HOME_DATA?.subscribers) ? HOME_DATA.subscribers : [];
+  const raw = Number(HOME_DATA?.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+  try {
+    const saved = localStorage.getItem(HOME_SUBSCRIBER_OVERRIDE_KEY);
+    if (saved !== null && saved !== "" && Number.isFinite(Number(saved)) && Number(saved) >= 0) return Number(saved);
+  } catch(error) { console.warn("Subscriber override unavailable:", error); }
+  return raw;
+}
+
+function setupHomeSubscriberControls(){
+  const container = document.getElementById("homeSummaryGrid");
+  if(!container || container.dataset.subscriberControlsReady === "true") return;
+  container.dataset.subscriberControlsReady = "true";
+  container.addEventListener("click", event => {
+    const button = event.target.closest("[data-subscriber-step]");
+    if(!button) return;
+    const next = Math.max(0, getHomeCurrentSubscriberCount() + Number(button.dataset.subscriberStep));
+    localStorage.setItem(HOME_SUBSCRIBER_OVERRIDE_KEY, String(next));
+    renderHomeSummary();
+    renderHomeQuickAnalytics();
+    window.dispatchEvent(new CustomEvent("joySubscriberCountChanged"));
+  });
+}
 
 function renderHomeSummary(){
 
@@ -118,12 +146,7 @@ function renderHomeSummary(){
       : [];
 
 
-  const latestSubscriber =
-    subscribers.length
-      ? subscribers[
-          subscribers.length - 1
-        ]?.count
-      : null;
+  const latestSubscriber = getHomeCurrentSubscriberCount();
 
 
   const videoCount =
@@ -199,7 +222,7 @@ function renderHomeSummary(){
     cards
       .map(
         card => `
-          <article class="home-summary-card">
+          <article class="home-summary-card${card.label === "現在の登録者数" ? " home-summary-subscriber" : ""}">
             <span class="home-summary-label">
               ${card.label}
             </span>
@@ -213,6 +236,7 @@ function renderHomeSummary(){
                 ${card.unit}
               </span>
             </div>
+            ${card.label === "現在の登録者数" ? '<div class="home-subscriber-controls" aria-label="登録者数を1人ずつ調整"><button type="button" class="home-subscriber-step" data-subscriber-step="-1" aria-label="登録者数を1人減らす">‹</button><button type="button" class="home-subscriber-step" data-subscriber-step="1" aria-label="登録者数を1人増やす">›</button></div>' : ""}
           </article>
         `
       )
@@ -821,7 +845,7 @@ function renderHomeQuickAnalytics(){
 
 
   countElement.textContent =
-    `${Number(latest.count).toLocaleString("ja-JP")} 人`;
+    `${getHomeCurrentSubscriberCount().toLocaleString("ja-JP")} 人`;
 
 
   const range =
@@ -887,11 +911,9 @@ function renderHomeQuickAnalytics(){
     });
 
 
-  const values =
-    displayRows.map(
-      row =>
-        Number(row.count)
-    );
+  const rawCurrent = Number(HOME_DATA?.currentSubscriberCount ?? validRows.at(-1)?.count ?? 0);
+  const offset = getHomeCurrentSubscriberCount() - rawCurrent;
+  const values = displayRows.map(row => Number(row.count) + offset);
 
 
   if(homeQuickSubscriberChart){
