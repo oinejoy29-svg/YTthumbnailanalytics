@@ -397,6 +397,19 @@
       });
     }
 
+    // タイトルに含まれるメンバー名のタグを自動でONにする。
+    const syncTitleMemberTags = () => {
+      const title = $p("videoPreviewTitle").value;
+      tagChoices?.querySelectorAll(".tag-edit-choice").forEach(button => {
+        const member = button.dataset.member;
+        if (member && title.includes(member)) {
+          button.classList.add("selected");
+        }
+      });
+    };
+    $p("videoPreviewTitle").oninput = syncTitleMemberTags;
+    syncTitleMemberTags();
+
     showImage(preview?.image || null);
     showError("");
 
