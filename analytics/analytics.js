@@ -10875,9 +10875,9 @@ function renderUploadOrderViewsChart(){
 
   const videos = [...REAL_VIDEOS]
     .filter(video =>
-      video?.dataApi?.viewCount !== null &&
-      video?.dataApi?.viewCount !== undefined &&
-      Number.isFinite(Number(video.dataApi.viewCount))
+      video?.analytics?.views !== null &&
+      video?.analytics?.views !== undefined &&
+      Number.isFinite(Number(video.analytics.views))
     )
     .sort((a,b) => String(a.publishedAt || a.date || "").localeCompare(String(b.publishedAt || b.date || "")));
 
@@ -10887,6 +10887,8 @@ function renderUploadOrderViewsChart(){
   }
 
   destroyChart("uploadOrderViews");
+
+  let selectedVideoIndex = null;
 
   const showVideoDetail = index => {
     const video = videos[index];
@@ -10903,7 +10905,7 @@ function renderUploadOrderViewsChart(){
 
     const meta = document.createElement("div");
     meta.className = "upload-order-video-meta";
-    meta.textContent = "第" + (index + 1) + "本目　・　" + Number(video.dataApi.viewCount).toLocaleString("ja-JP") + "回再生";
+    meta.textContent = "第" + (index + 1) + "本目　・　" + Number(video.analytics.views).toLocaleString("ja-JP") + "回再生";
 
     detail.append(image, meta);
 
@@ -10919,15 +10921,18 @@ function renderUploadOrderViewsChart(){
       labels:videos.map((_,index) => String(index + 1)),
       datasets:[{
         label:"再生回数",
-        data:videos.map(video => Number(video.dataApi.viewCount)),
+        data:videos.map(video => Number(video.analytics.views)),
         borderColor:"#E7D400",
         backgroundColor:"#E7D400",
         pointBackgroundColor:"#FF3030",
         pointBorderColor:"#FF3030",
         pointBorderWidth:0,
-        pointRadius:videos.length > 80 ? 2.5 : 4,
-        pointHoverRadius:7,
-        pointHitRadius:12,
+        pointRadius:context => {
+          const base = videos.length > 80 ? 2.5 : 4;
+          return context.dataIndex === selectedVideoIndex ? base * 1.75 : base;
+        },
+        pointHoverRadius:videos.length > 80 ? 3 : 4,
+        pointHitRadius:7,
         borderWidth:2.5,
         tension:0.18
       }]
@@ -10935,10 +10940,15 @@ function renderUploadOrderViewsChart(){
     options:{
       responsive:true,
       maintainAspectRatio:false,
+      // Click/tap only: don't follow the finger while it moves across the chart.
+      events:["click"],
       interaction:{mode:"nearest",intersect:true},
+      animation:{duration:160},
       onClick:(event,elements)=>{
         if(!elements.length) return;
-        showVideoDetail(elements[0].index);
+        selectedVideoIndex = elements[0].index;
+        showVideoDetail(selectedVideoIndex);
+        CHARTS.uploadOrderViews.update();
       },
       plugins:{
         legend:{display:false},
