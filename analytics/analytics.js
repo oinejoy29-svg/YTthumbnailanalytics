@@ -10956,13 +10956,11 @@ function renderUploadOrderViewsChart(){
       },
       scales:{
         x:{
-          title:{display:true,text:"動画（古い順 → 新しい順）"},
           grid:{display:false},
           ticks:{autoSkip:true,maxTicksLimit:12,maxRotation:0}
         },
         y:{
           beginAtZero:true,
-          title:{display:true,text:"再生回数"},
           ticks:{callback:value => Number(value).toLocaleString("ja-JP")}
         }
       }
