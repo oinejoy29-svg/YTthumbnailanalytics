@@ -3446,3 +3446,18 @@ button.individual-video-hero{
   }
 
 }
+
+
+/* =========================================================
+   UPLOAD ORDER VIEWS CHART
+========================================================= */
+.upload-order-views-card{margin-top:22px;}
+.upload-order-views-description{margin:6px 0 0;color:var(--muted);font-size:11px;font-weight:600;}
+.upload-order-views-card canvas{touch-action:pan-y;transition:transform .12s ease;}
+.upload-order-views-card canvas:active{transform:scale(.995);}
+.upload-order-video-detail{display:flex;align-items:center;gap:12px;min-height:54px;margin-top:14px;padding:10px 12px;border:1px solid rgba(17,17,17,.10);border-radius:12px;background:rgba(255,255,255,.72);}
+.upload-order-video-placeholder{color:var(--muted);font-size:11px;font-weight:700;}
+.upload-order-video-thumbnail{display:block;width:144px;max-width:42%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;animation:uploadThumbIn .16s ease-out;}
+.upload-order-video-meta{font-size:12px;font-weight:800;line-height:1.5;}
+@keyframes uploadThumbIn{from{opacity:.5;transform:scale(.97);}to{opacity:1;transform:scale(1);}}
+@media(max-width:700px){.upload-order-video-detail{gap:9px;padding:8px;}.upload-order-video-thumbnail{width:116px;}.upload-order-video-meta{font-size:11px;}}
