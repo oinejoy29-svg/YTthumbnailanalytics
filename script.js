@@ -11,6 +11,7 @@ updatedAt: null
 };
 let subsChart = null;
 let newSubsChart = null;
+let videoViewsChart = null;
 let rangeDays = 7;
 let rangeOffset = 0;
 const SUBSCRIBER_HISTORY_INITIAL_LIMIT = 5;
@@ -3062,6 +3063,94 @@ const newVals =
   $("rangeLabel")
     .textContent =
     `${monthDay(rows[0].date)} – ${monthDay(rows.at(-1).date)}`;
+
+  renderVideoViewsChart();
+}
+
+function renderVideoViewsChart() {
+  const canvas = $("videoViewsChart");
+  if (!canvas || !Array.isArray(DATA.videos)) return;
+
+  const videos = [...DATA.videos]
+    .filter(video => Number.isFinite(Number(video.viewCount)))
+    .sort((a, b) =>
+      String(a.publishedAt || a.date || "").localeCompare(
+        String(b.publishedAt || b.date || "")
+      )
+    );
+
+  if (videoViewsChart) {
+    videoViewsChart.destroy();
+  }
+
+  videoViewsChart = new Chart(canvas, {
+    type: "line",
+    data: {
+      labels: videos.map((_, index) => String(index + 1)),
+      datasets: [{
+        label: "再生回数",
+        data: videos.map(video => Number(video.viewCount)),
+        borderColor: "#E7D400",
+        backgroundColor: "#E7D400",
+        pointBackgroundColor: "#FF3030",
+        pointBorderColor: "#171717",
+        pointBorderWidth: 1,
+        pointRadius: videos.length > 80 ? 2 : 3.5,
+        pointHoverRadius: 6,
+        borderWidth: 2.5,
+        tension: 0.18
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        mode: "nearest",
+        intersect: true
+      },
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            title: items => {
+              const video = videos[items[0]?.dataIndex];
+              return video ? video.title : "";
+            },
+            label: context =>
+              `第${context.dataIndex + 1}本目：${fmt(context.parsed.y)}回`
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: "動画（古い順 → 新しい順）"
+          },
+          grid: {
+            display: false
+          },
+          ticks: {
+            autoSkip: true,
+            maxTicksLimit: 12,
+            maxRotation: 0
+          }
+        },
+        y: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: "再生回数"
+          },
+          ticks: {
+            callback: value => fmt(value)
+          }
+        }
+      }
+    }
+  });
 }
 /* =========================================================
    Subscriber history table
