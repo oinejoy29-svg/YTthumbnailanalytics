@@ -10875,9 +10875,9 @@ function renderUploadOrderViewsChart(){
 
   const videos = [...REAL_VIDEOS]
     .filter(video =>
-      video?.analytics?.views !== null &&
-      video?.analytics?.views !== undefined &&
-      Number.isFinite(Number(video.analytics.views))
+      video?.analytics?.summary?.views !== null &&
+      video?.analytics?.summary?.views !== undefined &&
+      Number.isFinite(Number(video.analytics.summary.views))
     )
     .sort((a,b) => String(a.publishedAt || a.date || "").localeCompare(String(b.publishedAt || b.date || "")));
 
@@ -10905,7 +10905,7 @@ function renderUploadOrderViewsChart(){
 
     const meta = document.createElement("div");
     meta.className = "upload-order-video-meta";
-    meta.textContent = "第" + (index + 1) + "本目　・　" + Number(video.analytics.views).toLocaleString("ja-JP") + "回再生";
+    meta.textContent = "第" + (index + 1) + "本目　・　" + Number(video.analytics.summary.views).toLocaleString("ja-JP") + "回再生";
 
     detail.append(image, meta);
 
@@ -10921,7 +10921,7 @@ function renderUploadOrderViewsChart(){
       labels:videos.map((_,index) => String(index + 1)),
       datasets:[{
         label:"再生回数",
-        data:videos.map(video => Number(video.analytics.views)),
+        data:videos.map(video => Number(video.analytics.summary.views)),
         borderColor:"#E7D400",
         backgroundColor:"#E7D400",
         pointBackgroundColor:"#FF3030",
