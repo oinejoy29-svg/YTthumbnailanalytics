@@ -306,9 +306,6 @@
         <img src="${url}" alt="" loading="lazy">
         <div class="video-info">
           <div class="video-title">${escapeText(preview.title)}</div>
-          ${(Array.isArray(preview.tags) ? preview.tags : []).length
-            ? `<div class="preview-card-tags">${preview.tags.map(tag => `<span class="preview-card-tag">${escapeText(tag)}</span>`).join("")}</div>`
-            : ""}
           <div class="video-meta"><span class="preview-card-note">未投稿・編集する</span></div>
         </div>`;
       const open = () => openEditor(preview.id);
