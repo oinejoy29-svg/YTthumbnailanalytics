@@ -1,11 +1,271 @@
 {
   "meta": {
     "reportType": "channel_reach_combined_a1",
-    "reportCount": 79,
-    "successfulReports": 68,
-    "failedReports": 11,
-    "rawRowCount": 393014,
-    "dailyRowCount": 2826,
+    "reportCount": 77,
+    "successfulReports": 64,
+    "failedReports": 13,
+    "rawRowCount": 365674,
+    "processedReports": {
+      "2026-09-24T07:00:00Z|2026-09-25T07:00:00Z": {
+        "id": "17734524670",
+        "rowCount": 5405
+      },
+      "2026-09-26T07:00:00Z|2026-09-27T07:00:00Z": {
+        "id": "20687528880",
+        "rowCount": 4002
+      },
+      "2026-09-27T07:00:00Z|2026-09-28T07:00:00Z": {
+        "id": "20713904271",
+        "rowCount": 5917
+      },
+      "2026-09-28T07:00:00Z|2026-09-29T07:00:00Z": {
+        "id": "17748293082",
+        "rowCount": 4383
+      },
+      "2026-09-29T07:00:00Z|2026-09-30T07:00:00Z": {
+        "id": "20712813754",
+        "rowCount": 2980
+      },
+      "2026-09-30T07:00:00Z|2026-10-01T07:00:00Z": {
+        "id": "20712775436",
+        "rowCount": 2219
+      },
+      "2026-10-01T07:00:00Z|2026-10-02T07:00:00Z": {
+        "id": "20716403407",
+        "rowCount": 2149
+      },
+      "2026-10-02T07:00:00Z|2026-10-03T07:00:00Z": {
+        "id": "20742828420",
+        "rowCount": 8823
+      },
+      "2026-10-03T07:00:00Z|2026-10-04T07:00:00Z": {
+        "id": "20739682892",
+        "rowCount": 7989
+      },
+      "2026-10-04T07:00:00Z|2026-10-05T07:00:00Z": {
+        "id": "20748051341",
+        "rowCount": 11581
+      },
+      "2026-10-05T07:00:00Z|2026-10-06T07:00:00Z": {
+        "id": "20750265610",
+        "rowCount": 8019
+      },
+      "2026-10-16T07:00:00Z|2026-10-17T07:00:00Z": {
+        "id": "20749736934",
+        "rowCount": 3860
+      },
+      "2026-10-18T07:00:00Z|2026-10-19T07:00:00Z": {
+        "id": "20751608473",
+        "rowCount": 2965
+      },
+      "2026-10-19T07:00:00Z|2026-10-20T07:00:00Z": {
+        "id": "20686441195",
+        "rowCount": 3274
+      },
+      "2026-10-22T07:00:00Z|2026-10-23T07:00:00Z": {
+        "id": "20679114000",
+        "rowCount": 5676
+      },
+      "2026-10-23T07:00:00Z|2026-10-24T07:00:00Z": {
+        "id": "20679904617",
+        "rowCount": 3420
+      },
+      "2026-10-24T07:00:00Z|2026-10-25T07:00:00Z": {
+        "id": "17740509781",
+        "rowCount": 3787
+      },
+      "2026-10-25T07:00:00Z|2026-10-26T07:00:00Z": {
+        "id": "20677129963",
+        "rowCount": 4389
+      },
+      "2026-10-26T07:00:00Z|2026-10-27T07:00:00Z": {
+        "id": "20704965150",
+        "rowCount": 3143
+      },
+      "2026-10-27T07:00:00Z|2026-10-28T07:00:00Z": {
+        "id": "20708213110",
+        "rowCount": 3392
+      },
+      "2026-10-28T07:00:00Z|2026-10-29T07:00:00Z": {
+        "id": "20716261450",
+        "rowCount": 2791
+      },
+      "2026-10-29T07:00:00Z|2026-10-30T07:00:00Z": {
+        "id": "20704254444",
+        "rowCount": 5185
+      },
+      "2026-10-30T07:00:00Z|2026-10-31T07:00:00Z": {
+        "id": "20709718796",
+        "rowCount": 3193
+      },
+      "2026-10-31T07:00:00Z|2026-11-01T07:00:00Z": {
+        "id": "20719469995",
+        "rowCount": 2790
+      },
+      "2026-11-01T07:00:00Z|2026-11-02T08:00:00Z": {
+        "id": "20726048346",
+        "rowCount": 10371
+      },
+      "2026-11-02T08:00:00Z|2026-11-03T08:00:00Z": {
+        "id": "20876668300",
+        "rowCount": 8593
+      },
+      "2026-11-03T08:00:00Z|2026-11-04T08:00:00Z": {
+        "id": "20882511420",
+        "rowCount": 6059
+      },
+      "2026-11-04T08:00:00Z|2026-11-05T08:00:00Z": {
+        "id": "17899882074",
+        "rowCount": 5801
+      },
+      "2026-11-05T08:00:00Z|2026-11-06T08:00:00Z": {
+        "id": "20886676992",
+        "rowCount": 3914
+      },
+      "2026-11-06T08:00:00Z|2026-11-07T08:00:00Z": {
+        "id": "20897872588",
+        "rowCount": 4048
+      },
+      "2026-11-07T08:00:00Z|2026-11-08T08:00:00Z": {
+        "id": "20901173737",
+        "rowCount": 5304
+      },
+      "2026-11-08T08:00:00Z|2026-11-09T08:00:00Z": {
+        "id": "20906624223",
+        "rowCount": 8729
+      },
+      "2026-11-09T08:00:00Z|2026-11-10T08:00:00Z": {
+        "id": "20920167715",
+        "rowCount": 4126
+      },
+      "2026-11-10T08:00:00Z|2026-11-11T08:00:00Z": {
+        "id": "17930596361",
+        "rowCount": 6102
+      },
+      "2026-11-11T08:00:00Z|2026-11-12T08:00:00Z": {
+        "id": "20918231236",
+        "rowCount": 4134
+      },
+      "2026-11-12T08:00:00Z|2026-11-13T08:00:00Z": {
+        "id": "20923531501",
+        "rowCount": 3197
+      },
+      "2026-11-13T08:00:00Z|2026-11-14T08:00:00Z": {
+        "id": "20929288624",
+        "rowCount": 3174
+      },
+      "2026-11-14T08:00:00Z|2026-11-15T08:00:00Z": {
+        "id": "20933222259",
+        "rowCount": 3699
+      },
+      "2026-11-15T08:00:00Z|2026-11-16T08:00:00Z": {
+        "id": "20938202746",
+        "rowCount": 6781
+      },
+      "2026-11-16T08:00:00Z|2026-11-17T08:00:00Z": {
+        "id": "20946368460",
+        "rowCount": 3238
+      },
+      "2026-11-17T08:00:00Z|2026-11-18T08:00:00Z": {
+        "id": "20948207561",
+        "rowCount": 2794
+      },
+      "2026-11-18T08:00:00Z|2026-11-19T08:00:00Z": {
+        "id": "20950327339",
+        "rowCount": 6626
+      },
+      "2026-11-19T08:00:00Z|2026-11-20T08:00:00Z": {
+        "id": "20957001701",
+        "rowCount": 6986
+      },
+      "2026-11-20T08:00:00Z|2026-11-21T08:00:00Z": {
+        "id": "20958515551",
+        "rowCount": 6096
+      },
+      "2026-11-21T08:00:00Z|2026-11-22T08:00:00Z": {
+        "id": "20965555096",
+        "rowCount": 9328
+      },
+      "2026-11-22T08:00:00Z|2026-11-23T08:00:00Z": {
+        "id": "20973160762",
+        "rowCount": 7952
+      },
+      "2026-11-23T08:00:00Z|2026-11-24T08:00:00Z": {
+        "id": "20975367300",
+        "rowCount": 5652
+      },
+      "2026-11-24T08:00:00Z|2026-11-25T08:00:00Z": {
+        "id": "17862125295",
+        "rowCount": 6591
+      },
+      "2026-11-25T08:00:00Z|2026-11-26T08:00:00Z": {
+        "id": "20849914191",
+        "rowCount": 9118
+      },
+      "2026-11-26T08:00:00Z|2026-11-27T08:00:00Z": {
+        "id": "20853352276",
+        "rowCount": 6941
+      },
+      "2026-11-27T08:00:00Z|2026-11-28T08:00:00Z": {
+        "id": "20858767066",
+        "rowCount": 7015
+      },
+      "2026-11-28T08:00:00Z|2026-11-29T08:00:00Z": {
+        "id": "20866563152",
+        "rowCount": 13275
+      },
+      "2026-11-29T08:00:00Z|2026-11-30T08:00:00Z": {
+        "id": "20869742841",
+        "rowCount": 7853
+      },
+      "2026-11-30T08:00:00Z|2026-12-01T08:00:00Z": {
+        "id": "20877286021",
+        "rowCount": 6560
+      },
+      "2026-12-01T08:00:00Z|2026-12-02T08:00:00Z": {
+        "id": "20882611489",
+        "rowCount": 12025
+      },
+      "2026-12-02T08:00:00Z|2026-12-03T08:00:00Z": {
+        "id": "17900707158",
+        "rowCount": 8559
+      },
+      "2026-12-03T08:00:00Z|2026-12-04T08:00:00Z": {
+        "id": "17906106268",
+        "rowCount": 7818
+      },
+      "2026-12-04T08:00:00Z|2026-12-05T08:00:00Z": {
+        "id": "20898099272",
+        "rowCount": 8140
+      },
+      "2026-12-08T08:00:00Z|2026-12-09T08:00:00Z": {
+        "id": "17927185580",
+        "rowCount": 4285
+      },
+      "2026-12-09T08:00:00Z|2026-12-10T08:00:00Z": {
+        "id": "17932125977",
+        "rowCount": 3905
+      },
+      "2026-12-13T08:00:00Z|2026-12-14T08:00:00Z": {
+        "id": "20939741489",
+        "rowCount": 4929
+      },
+      "2026-12-14T08:00:00Z|2026-12-15T08:00:00Z": {
+        "id": "20945753254",
+        "rowCount": 7979
+      },
+      "2026-12-19T08:00:00Z|2026-12-20T08:00:00Z": {
+        "id": "20970893150",
+        "rowCount": 3681
+      },
+      "2026-12-21T08:00:00Z|2026-12-22T08:00:00Z": {
+        "id": "20968411418",
+        "rowCount": 2964
+      }
+    },
+    "lastRunDownloadedReports": 64,
+    "lastRunFailedReports": 13,
+    "dailyRowCount": 3186,
     "firstDate": "2026-09-22",
     "lastDate": "2026-12-21",
     "clickRateScale": "ratio_0_to_1"
@@ -13425,13 +13685,6 @@
     },
     {
       "date": "2026-11-23",
-      "videoId": "K5F53NDq-nA",
-      "thumbnailImpressions": 1,
-      "thumbnailClickRate": 0.0,
-      "thumbnailClickRatePercent": 0.0
-    },
-    {
-      "date": "2026-11-23",
       "videoId": "KznIB6FNmAA",
       "thumbnailImpressions": 33,
       "thumbnailClickRate": 0.12121212,
@@ -15370,6 +15623,706 @@
       "thumbnailClickRatePercent": 1.0
     },
     {
+      "date": "2026-11-29",
+      "videoId": "-qgYTN66khU",
+      "thumbnailImpressions": 355,
+      "thumbnailClickRate": 0.03661972,
+      "thumbnailClickRatePercent": 3.66
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "0hBOS6GVWsY",
+      "thumbnailImpressions": 94,
+      "thumbnailClickRate": 0.03191489,
+      "thumbnailClickRatePercent": 3.19
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "1dS5fjI-oa0",
+      "thumbnailImpressions": 71,
+      "thumbnailClickRate": 0.07042254,
+      "thumbnailClickRatePercent": 7.04
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "2Z68jSocsVk",
+      "thumbnailImpressions": 139,
+      "thumbnailClickRate": 0.05755396,
+      "thumbnailClickRatePercent": 5.76
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "2b_XBGYqJVU",
+      "thumbnailImpressions": 101,
+      "thumbnailClickRate": 0.04950495,
+      "thumbnailClickRatePercent": 4.95
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "3AQw6eUmK58",
+      "thumbnailImpressions": 20,
+      "thumbnailClickRate": 0.05,
+      "thumbnailClickRatePercent": 5.0
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "5j6o2IbvnBc",
+      "thumbnailImpressions": 6811,
+      "thumbnailClickRate": 0.05080018,
+      "thumbnailClickRatePercent": 5.08
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "B75t0LqJUSg",
+      "thumbnailImpressions": 42,
+      "thumbnailClickRate": 0.07142857,
+      "thumbnailClickRatePercent": 7.14
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "Bf2qzR_rHro",
+      "thumbnailImpressions": 122,
+      "thumbnailClickRate": 0.02459016,
+      "thumbnailClickRatePercent": 2.46
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "D88Zd_OvaSs",
+      "thumbnailImpressions": 219,
+      "thumbnailClickRate": 0.09589041,
+      "thumbnailClickRatePercent": 9.59
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "DdvR0LbYUjQ",
+      "thumbnailImpressions": 102,
+      "thumbnailClickRate": 0.04901961,
+      "thumbnailClickRatePercent": 4.9
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "DxRP9ZO2MNY",
+      "thumbnailImpressions": 166,
+      "thumbnailClickRate": 0.05421687,
+      "thumbnailClickRatePercent": 5.42
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "EvoV01i7fRw",
+      "thumbnailImpressions": 1152,
+      "thumbnailClickRate": 0.0390625,
+      "thumbnailClickRatePercent": 3.91
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "HJbI9RGGR2s",
+      "thumbnailImpressions": 26,
+      "thumbnailClickRate": 0.03846154,
+      "thumbnailClickRatePercent": 3.85
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "HgCgwKqeJBI",
+      "thumbnailImpressions": 564,
+      "thumbnailClickRate": 0.06028369,
+      "thumbnailClickRatePercent": 6.03
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "Hj9mgv4CHcg",
+      "thumbnailImpressions": 172,
+      "thumbnailClickRate": 0.06395349,
+      "thumbnailClickRatePercent": 6.4
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "JVNpkPsotMU",
+      "thumbnailImpressions": 14,
+      "thumbnailClickRate": 0.07142857,
+      "thumbnailClickRatePercent": 7.14
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "K4mQYWHpcUI",
+      "thumbnailImpressions": 34,
+      "thumbnailClickRate": 0.05882353,
+      "thumbnailClickRatePercent": 5.88
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "KznIB6FNmAA",
+      "thumbnailImpressions": 737,
+      "thumbnailClickRate": 0.05427408,
+      "thumbnailClickRatePercent": 5.43
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "LMDZec3o3-g",
+      "thumbnailImpressions": 24,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "Mlo6Kul8iXA",
+      "thumbnailImpressions": 88,
+      "thumbnailClickRate": 0.03409091,
+      "thumbnailClickRatePercent": 3.41
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "PiikNxCE5_Q",
+      "thumbnailImpressions": 21,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "PmD_nggctn4",
+      "thumbnailImpressions": 2759,
+      "thumbnailClickRate": 0.04313157,
+      "thumbnailClickRatePercent": 4.31
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "S4tXGHeKBHs",
+      "thumbnailImpressions": 334,
+      "thumbnailClickRate": 0.04191617,
+      "thumbnailClickRatePercent": 4.19
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "SlDTZdCoX7w",
+      "thumbnailImpressions": 198,
+      "thumbnailClickRate": 0.09090909,
+      "thumbnailClickRatePercent": 9.09
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "WbeCqEWDyXM",
+      "thumbnailImpressions": 1076,
+      "thumbnailClickRate": 0.07806691,
+      "thumbnailClickRatePercent": 7.81
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "Xe3neeRaAxk",
+      "thumbnailImpressions": 787,
+      "thumbnailClickRate": 0.08386277,
+      "thumbnailClickRatePercent": 8.39
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "Xwk2_eLzjrs",
+      "thumbnailImpressions": 294,
+      "thumbnailClickRate": 0.04421769,
+      "thumbnailClickRatePercent": 4.42
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "ZNhniw4DI7U",
+      "thumbnailImpressions": 737,
+      "thumbnailClickRate": 0.07869742,
+      "thumbnailClickRatePercent": 7.87
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "_l7l5BH4h_s",
+      "thumbnailImpressions": 383,
+      "thumbnailClickRate": 0.07832898,
+      "thumbnailClickRatePercent": 7.83
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "a1tQY33iFmM",
+      "thumbnailImpressions": 21,
+      "thumbnailClickRate": 0.0952381,
+      "thumbnailClickRatePercent": 9.52
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "a9U4uap71ME",
+      "thumbnailImpressions": 155,
+      "thumbnailClickRate": 0.04516129,
+      "thumbnailClickRatePercent": 4.52
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "aSN5lIcZzYk",
+      "thumbnailImpressions": 29,
+      "thumbnailClickRate": 0.06896552,
+      "thumbnailClickRatePercent": 6.9
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "dhys8ycR5Iw",
+      "thumbnailImpressions": 171,
+      "thumbnailClickRate": 0.04093567,
+      "thumbnailClickRatePercent": 4.09
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "g1GPX8SlOmU",
+      "thumbnailImpressions": 104,
+      "thumbnailClickRate": 0.13461538,
+      "thumbnailClickRatePercent": 13.46
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "i0EnUe6eS18",
+      "thumbnailImpressions": 549,
+      "thumbnailClickRate": 0.08378871,
+      "thumbnailClickRatePercent": 8.38
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "jpVlOkTHx-I",
+      "thumbnailImpressions": 106,
+      "thumbnailClickRate": 0.02830189,
+      "thumbnailClickRatePercent": 2.83
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "lcTtcqjTLlI",
+      "thumbnailImpressions": 23,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "m1jU2iwTG5U",
+      "thumbnailImpressions": 128,
+      "thumbnailClickRate": 0.0703125,
+      "thumbnailClickRatePercent": 7.03
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "nwSAdhywTsI",
+      "thumbnailImpressions": 289,
+      "thumbnailClickRate": 0.04152249,
+      "thumbnailClickRatePercent": 4.15
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "oeV7MAVhGCI",
+      "thumbnailImpressions": 4848,
+      "thumbnailClickRate": 0.04909241,
+      "thumbnailClickRatePercent": 4.91
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "ofsatFwAMhQ",
+      "thumbnailImpressions": 518,
+      "thumbnailClickRate": 0.04826255,
+      "thumbnailClickRatePercent": 4.83
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "pE6Pi35mojw",
+      "thumbnailImpressions": 608,
+      "thumbnailClickRate": 0.08059211,
+      "thumbnailClickRatePercent": 8.06
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "rSNhDgGJvPU",
+      "thumbnailImpressions": 2617,
+      "thumbnailClickRate": 0.05922812,
+      "thumbnailClickRatePercent": 5.92
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "rhjfm4mDbNo",
+      "thumbnailImpressions": 93,
+      "thumbnailClickRate": 0.03225806,
+      "thumbnailClickRatePercent": 3.23
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "shVv0BqrKkw",
+      "thumbnailImpressions": 79,
+      "thumbnailClickRate": 0.06329114,
+      "thumbnailClickRatePercent": 6.33
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "sqwCRZgMQ-E",
+      "thumbnailImpressions": 628,
+      "thumbnailClickRate": 0.04458599,
+      "thumbnailClickRatePercent": 4.46
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "t04C_Fyj2Bs",
+      "thumbnailImpressions": 1485,
+      "thumbnailClickRate": 0.07744108,
+      "thumbnailClickRatePercent": 7.74
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "ueHZP7Pw6aI",
+      "thumbnailImpressions": 107,
+      "thumbnailClickRate": 0.01869159,
+      "thumbnailClickRatePercent": 1.87
+    },
+    {
+      "date": "2026-11-29",
+      "videoId": "xJT3fT7echE",
+      "thumbnailImpressions": 41,
+      "thumbnailClickRate": 0.02439024,
+      "thumbnailClickRatePercent": 2.44
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "-qgYTN66khU",
+      "thumbnailImpressions": 246,
+      "thumbnailClickRate": 0.03252033,
+      "thumbnailClickRatePercent": 3.25
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "0hBOS6GVWsY",
+      "thumbnailImpressions": 62,
+      "thumbnailClickRate": 0.03225806,
+      "thumbnailClickRatePercent": 3.23
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "1dS5fjI-oa0",
+      "thumbnailImpressions": 58,
+      "thumbnailClickRate": 0.01724138,
+      "thumbnailClickRatePercent": 1.72
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "2Z68jSocsVk",
+      "thumbnailImpressions": 139,
+      "thumbnailClickRate": 0.04316547,
+      "thumbnailClickRatePercent": 4.32
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "2b_XBGYqJVU",
+      "thumbnailImpressions": 155,
+      "thumbnailClickRate": 0.06451613,
+      "thumbnailClickRatePercent": 6.45
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "3AQw6eUmK58",
+      "thumbnailImpressions": 9,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "5j6o2IbvnBc",
+      "thumbnailImpressions": 1912,
+      "thumbnailClickRate": 0.04916318,
+      "thumbnailClickRatePercent": 4.92
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "B75t0LqJUSg",
+      "thumbnailImpressions": 37,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "Bf2qzR_rHro",
+      "thumbnailImpressions": 128,
+      "thumbnailClickRate": 0.046875,
+      "thumbnailClickRatePercent": 4.69
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "D88Zd_OvaSs",
+      "thumbnailImpressions": 140,
+      "thumbnailClickRate": 0.02857143,
+      "thumbnailClickRatePercent": 2.86
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "DdvR0LbYUjQ",
+      "thumbnailImpressions": 67,
+      "thumbnailClickRate": 0.04477612,
+      "thumbnailClickRatePercent": 4.48
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "DxRP9ZO2MNY",
+      "thumbnailImpressions": 105,
+      "thumbnailClickRate": 0.06666667,
+      "thumbnailClickRatePercent": 6.67
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "EvoV01i7fRw",
+      "thumbnailImpressions": 582,
+      "thumbnailClickRate": 0.05670103,
+      "thumbnailClickRatePercent": 5.67
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "HJbI9RGGR2s",
+      "thumbnailImpressions": 26,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "HgCgwKqeJBI",
+      "thumbnailImpressions": 651,
+      "thumbnailClickRate": 0.06144393,
+      "thumbnailClickRatePercent": 6.14
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "Hj9mgv4CHcg",
+      "thumbnailImpressions": 173,
+      "thumbnailClickRate": 0.07514451,
+      "thumbnailClickRatePercent": 7.51
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "JVNpkPsotMU",
+      "thumbnailImpressions": 9,
+      "thumbnailClickRate": 0.11111111,
+      "thumbnailClickRatePercent": 11.11
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "K4mQYWHpcUI",
+      "thumbnailImpressions": 39,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "KznIB6FNmAA",
+      "thumbnailImpressions": 142,
+      "thumbnailClickRate": 0.07746479,
+      "thumbnailClickRatePercent": 7.75
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "LMDZec3o3-g",
+      "thumbnailImpressions": 21,
+      "thumbnailClickRate": 0.04761905,
+      "thumbnailClickRatePercent": 4.76
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "Mlo6Kul8iXA",
+      "thumbnailImpressions": 49,
+      "thumbnailClickRate": 0.04081633,
+      "thumbnailClickRatePercent": 4.08
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "PiikNxCE5_Q",
+      "thumbnailImpressions": 16,
+      "thumbnailClickRate": 0.0625,
+      "thumbnailClickRatePercent": 6.25
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "PmD_nggctn4",
+      "thumbnailImpressions": 3281,
+      "thumbnailClickRate": 0.04175556,
+      "thumbnailClickRatePercent": 4.18
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "S4tXGHeKBHs",
+      "thumbnailImpressions": 352,
+      "thumbnailClickRate": 0.07102273,
+      "thumbnailClickRatePercent": 7.1
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "SlDTZdCoX7w",
+      "thumbnailImpressions": 150,
+      "thumbnailClickRate": 0.05333333,
+      "thumbnailClickRatePercent": 5.33
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "WbeCqEWDyXM",
+      "thumbnailImpressions": 1351,
+      "thumbnailClickRate": 0.05773501,
+      "thumbnailClickRatePercent": 5.77
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "Xe3neeRaAxk",
+      "thumbnailImpressions": 590,
+      "thumbnailClickRate": 0.07966102,
+      "thumbnailClickRatePercent": 7.97
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "Xwk2_eLzjrs",
+      "thumbnailImpressions": 273,
+      "thumbnailClickRate": 0.05128205,
+      "thumbnailClickRatePercent": 5.13
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "ZNhniw4DI7U",
+      "thumbnailImpressions": 495,
+      "thumbnailClickRate": 0.06868687,
+      "thumbnailClickRatePercent": 6.87
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "_l7l5BH4h_s",
+      "thumbnailImpressions": 303,
+      "thumbnailClickRate": 0.05940594,
+      "thumbnailClickRatePercent": 5.94
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "a1tQY33iFmM",
+      "thumbnailImpressions": 26,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "a9U4uap71ME",
+      "thumbnailImpressions": 201,
+      "thumbnailClickRate": 0.05970149,
+      "thumbnailClickRatePercent": 5.97
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "aSN5lIcZzYk",
+      "thumbnailImpressions": 29,
+      "thumbnailClickRate": 0.13793103,
+      "thumbnailClickRatePercent": 13.79
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "dhys8ycR5Iw",
+      "thumbnailImpressions": 163,
+      "thumbnailClickRate": 0.06748466,
+      "thumbnailClickRatePercent": 6.75
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "g1GPX8SlOmU",
+      "thumbnailImpressions": 165,
+      "thumbnailClickRate": 0.06060606,
+      "thumbnailClickRatePercent": 6.06
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "i0EnUe6eS18",
+      "thumbnailImpressions": 411,
+      "thumbnailClickRate": 0.05839416,
+      "thumbnailClickRatePercent": 5.84
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "jpVlOkTHx-I",
+      "thumbnailImpressions": 85,
+      "thumbnailClickRate": 0.05882353,
+      "thumbnailClickRatePercent": 5.88
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "lcTtcqjTLlI",
+      "thumbnailImpressions": 20,
+      "thumbnailClickRate": 0.05,
+      "thumbnailClickRatePercent": 5.0
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "m1jU2iwTG5U",
+      "thumbnailImpressions": 84,
+      "thumbnailClickRate": 0.02380952,
+      "thumbnailClickRatePercent": 2.38
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "nwSAdhywTsI",
+      "thumbnailImpressions": 310,
+      "thumbnailClickRate": 0.02580645,
+      "thumbnailClickRatePercent": 2.58
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "oeV7MAVhGCI",
+      "thumbnailImpressions": 3614,
+      "thumbnailClickRate": 0.06225789,
+      "thumbnailClickRatePercent": 6.23
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "ofsatFwAMhQ",
+      "thumbnailImpressions": 366,
+      "thumbnailClickRate": 0.05737705,
+      "thumbnailClickRatePercent": 5.74
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "pE6Pi35mojw",
+      "thumbnailImpressions": 456,
+      "thumbnailClickRate": 0.08552632,
+      "thumbnailClickRatePercent": 8.55
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "rSNhDgGJvPU",
+      "thumbnailImpressions": 1060,
+      "thumbnailClickRate": 0.06981132,
+      "thumbnailClickRatePercent": 6.98
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "rhjfm4mDbNo",
+      "thumbnailImpressions": 36,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "shVv0BqrKkw",
+      "thumbnailImpressions": 70,
+      "thumbnailClickRate": 0.04285714,
+      "thumbnailClickRatePercent": 4.29
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "sqwCRZgMQ-E",
+      "thumbnailImpressions": 408,
+      "thumbnailClickRate": 0.08088235,
+      "thumbnailClickRatePercent": 8.09
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "t04C_Fyj2Bs",
+      "thumbnailImpressions": 1031,
+      "thumbnailClickRate": 0.08826382,
+      "thumbnailClickRatePercent": 8.83
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "ueHZP7Pw6aI",
+      "thumbnailImpressions": 63,
+      "thumbnailClickRate": 0.03174603,
+      "thumbnailClickRatePercent": 3.17
+    },
+    {
+      "date": "2026-11-30",
+      "videoId": "xJT3fT7echE",
+      "thumbnailImpressions": 43,
+      "thumbnailClickRate": 0.04651163,
+      "thumbnailClickRatePercent": 4.65
+    },
+    {
       "date": "2026-12-01",
       "videoId": "-qgYTN66khU",
       "thumbnailImpressions": 413,
@@ -15723,6 +16676,720 @@
       "date": "2026-12-01",
       "videoId": "xJT3fT7echE",
       "thumbnailImpressions": 97,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "-qgYTN66khU",
+      "thumbnailImpressions": 283,
+      "thumbnailClickRate": 0.0459364,
+      "thumbnailClickRatePercent": 4.59
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "0hBOS6GVWsY",
+      "thumbnailImpressions": 108,
+      "thumbnailClickRate": 0.01851852,
+      "thumbnailClickRatePercent": 1.85
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "1dS5fjI-oa0",
+      "thumbnailImpressions": 62,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "2Z68jSocsVk",
+      "thumbnailImpressions": 147,
+      "thumbnailClickRate": 0.06122449,
+      "thumbnailClickRatePercent": 6.12
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "2b_XBGYqJVU",
+      "thumbnailImpressions": 47,
+      "thumbnailClickRate": 0.0212766,
+      "thumbnailClickRatePercent": 2.13
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "3AQw6eUmK58",
+      "thumbnailImpressions": 10,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "5j6o2IbvnBc",
+      "thumbnailImpressions": 1606,
+      "thumbnailClickRate": 0.05043587,
+      "thumbnailClickRatePercent": 5.04
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "B75t0LqJUSg",
+      "thumbnailImpressions": 38,
+      "thumbnailClickRate": 0.05263158,
+      "thumbnailClickRatePercent": 5.26
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "Bf2qzR_rHro",
+      "thumbnailImpressions": 73,
+      "thumbnailClickRate": 0.05479452,
+      "thumbnailClickRatePercent": 5.48
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "D88Zd_OvaSs",
+      "thumbnailImpressions": 169,
+      "thumbnailClickRate": 0.05325444,
+      "thumbnailClickRatePercent": 5.33
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "DdvR0LbYUjQ",
+      "thumbnailImpressions": 108,
+      "thumbnailClickRate": 0.03703704,
+      "thumbnailClickRatePercent": 3.7
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "DxRP9ZO2MNY",
+      "thumbnailImpressions": 100,
+      "thumbnailClickRate": 0.09,
+      "thumbnailClickRatePercent": 9.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "E5slV9w-wfw",
+      "thumbnailImpressions": 9027,
+      "thumbnailClickRate": 0.05826964,
+      "thumbnailClickRatePercent": 5.83
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "EvoV01i7fRw",
+      "thumbnailImpressions": 918,
+      "thumbnailClickRate": 0.04248366,
+      "thumbnailClickRatePercent": 4.25
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "HJbI9RGGR2s",
+      "thumbnailImpressions": 38,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "HgCgwKqeJBI",
+      "thumbnailImpressions": 326,
+      "thumbnailClickRate": 0.06134969,
+      "thumbnailClickRatePercent": 6.13
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "Hj9mgv4CHcg",
+      "thumbnailImpressions": 201,
+      "thumbnailClickRate": 0.07960199,
+      "thumbnailClickRatePercent": 7.96
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "JVNpkPsotMU",
+      "thumbnailImpressions": 10,
+      "thumbnailClickRate": 0.2,
+      "thumbnailClickRatePercent": 20.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "K4mQYWHpcUI",
+      "thumbnailImpressions": 33,
+      "thumbnailClickRate": 0.03030303,
+      "thumbnailClickRatePercent": 3.03
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "KznIB6FNmAA",
+      "thumbnailImpressions": 204,
+      "thumbnailClickRate": 0.0245098,
+      "thumbnailClickRatePercent": 2.45
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "LMDZec3o3-g",
+      "thumbnailImpressions": 18,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "Mlo6Kul8iXA",
+      "thumbnailImpressions": 67,
+      "thumbnailClickRate": 0.01492537,
+      "thumbnailClickRatePercent": 1.49
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "PiikNxCE5_Q",
+      "thumbnailImpressions": 25,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "PmD_nggctn4",
+      "thumbnailImpressions": 3780,
+      "thumbnailClickRate": 0.04867725,
+      "thumbnailClickRatePercent": 4.87
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "S4tXGHeKBHs",
+      "thumbnailImpressions": 599,
+      "thumbnailClickRate": 0.06510851,
+      "thumbnailClickRatePercent": 6.51
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "SlDTZdCoX7w",
+      "thumbnailImpressions": 180,
+      "thumbnailClickRate": 0.07222222,
+      "thumbnailClickRatePercent": 7.22
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "WbeCqEWDyXM",
+      "thumbnailImpressions": 1273,
+      "thumbnailClickRate": 0.07619796,
+      "thumbnailClickRatePercent": 7.62
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "Xe3neeRaAxk",
+      "thumbnailImpressions": 1366,
+      "thumbnailClickRate": 0.06734993,
+      "thumbnailClickRatePercent": 6.73
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "Xwk2_eLzjrs",
+      "thumbnailImpressions": 169,
+      "thumbnailClickRate": 0.05325444,
+      "thumbnailClickRatePercent": 5.33
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "ZNhniw4DI7U",
+      "thumbnailImpressions": 434,
+      "thumbnailClickRate": 0.06451613,
+      "thumbnailClickRatePercent": 6.45
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "_l7l5BH4h_s",
+      "thumbnailImpressions": 189,
+      "thumbnailClickRate": 0.07936508,
+      "thumbnailClickRatePercent": 7.94
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "a1tQY33iFmM",
+      "thumbnailImpressions": 31,
+      "thumbnailClickRate": 0.09677419,
+      "thumbnailClickRatePercent": 9.68
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "a9U4uap71ME",
+      "thumbnailImpressions": 179,
+      "thumbnailClickRate": 0.08379888,
+      "thumbnailClickRatePercent": 8.38
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "aSN5lIcZzYk",
+      "thumbnailImpressions": 22,
+      "thumbnailClickRate": 0.04545455,
+      "thumbnailClickRatePercent": 4.55
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "dhys8ycR5Iw",
+      "thumbnailImpressions": 304,
+      "thumbnailClickRate": 0.06907895,
+      "thumbnailClickRatePercent": 6.91
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "g1GPX8SlOmU",
+      "thumbnailImpressions": 120,
+      "thumbnailClickRate": 0.1,
+      "thumbnailClickRatePercent": 10.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "i0EnUe6eS18",
+      "thumbnailImpressions": 373,
+      "thumbnailClickRate": 0.08310992,
+      "thumbnailClickRatePercent": 8.31
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "jpVlOkTHx-I",
+      "thumbnailImpressions": 83,
+      "thumbnailClickRate": 0.03614458,
+      "thumbnailClickRatePercent": 3.61
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "lcTtcqjTLlI",
+      "thumbnailImpressions": 25,
+      "thumbnailClickRate": 0.08,
+      "thumbnailClickRatePercent": 8.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "m1jU2iwTG5U",
+      "thumbnailImpressions": 139,
+      "thumbnailClickRate": 0.07913669,
+      "thumbnailClickRatePercent": 7.91
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "nwSAdhywTsI",
+      "thumbnailImpressions": 193,
+      "thumbnailClickRate": 0.01554404,
+      "thumbnailClickRatePercent": 1.55
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "oeV7MAVhGCI",
+      "thumbnailImpressions": 9993,
+      "thumbnailClickRate": 0.05103573,
+      "thumbnailClickRatePercent": 5.1
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "ofsatFwAMhQ",
+      "thumbnailImpressions": 407,
+      "thumbnailClickRate": 0.03931204,
+      "thumbnailClickRatePercent": 3.93
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "pE6Pi35mojw",
+      "thumbnailImpressions": 470,
+      "thumbnailClickRate": 0.08085106,
+      "thumbnailClickRatePercent": 8.09
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "rSNhDgGJvPU",
+      "thumbnailImpressions": 510,
+      "thumbnailClickRate": 0.06470588,
+      "thumbnailClickRatePercent": 6.47
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "rhjfm4mDbNo",
+      "thumbnailImpressions": 60,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "shVv0BqrKkw",
+      "thumbnailImpressions": 54,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "sqwCRZgMQ-E",
+      "thumbnailImpressions": 457,
+      "thumbnailClickRate": 0.05251641,
+      "thumbnailClickRatePercent": 5.25
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "t04C_Fyj2Bs",
+      "thumbnailImpressions": 1180,
+      "thumbnailClickRate": 0.08728814,
+      "thumbnailClickRatePercent": 8.73
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "ueHZP7Pw6aI",
+      "thumbnailImpressions": 70,
+      "thumbnailClickRate": 0.04285714,
+      "thumbnailClickRatePercent": 4.29
+    },
+    {
+      "date": "2026-12-02",
+      "videoId": "xJT3fT7echE",
+      "thumbnailImpressions": 32,
+      "thumbnailClickRate": 0.0625,
+      "thumbnailClickRatePercent": 6.25
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "-qgYTN66khU",
+      "thumbnailImpressions": 263,
+      "thumbnailClickRate": 0.03802281,
+      "thumbnailClickRatePercent": 3.8
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "0hBOS6GVWsY",
+      "thumbnailImpressions": 112,
+      "thumbnailClickRate": 0.04464286,
+      "thumbnailClickRatePercent": 4.46
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "1dS5fjI-oa0",
+      "thumbnailImpressions": 60,
+      "thumbnailClickRate": 0.1,
+      "thumbnailClickRatePercent": 10.0
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "2Z68jSocsVk",
+      "thumbnailImpressions": 137,
+      "thumbnailClickRate": 0.05839416,
+      "thumbnailClickRatePercent": 5.84
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "2b_XBGYqJVU",
+      "thumbnailImpressions": 95,
+      "thumbnailClickRate": 0.04210526,
+      "thumbnailClickRatePercent": 4.21
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "3AQw6eUmK58",
+      "thumbnailImpressions": 14,
+      "thumbnailClickRate": 0.07142857,
+      "thumbnailClickRatePercent": 7.14
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "5j6o2IbvnBc",
+      "thumbnailImpressions": 1682,
+      "thumbnailClickRate": 0.04221165,
+      "thumbnailClickRatePercent": 4.22
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "B75t0LqJUSg",
+      "thumbnailImpressions": 49,
+      "thumbnailClickRate": 0.02040816,
+      "thumbnailClickRatePercent": 2.04
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "Bf2qzR_rHro",
+      "thumbnailImpressions": 120,
+      "thumbnailClickRate": 0.025,
+      "thumbnailClickRatePercent": 2.5
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "D88Zd_OvaSs",
+      "thumbnailImpressions": 393,
+      "thumbnailClickRate": 0.043257,
+      "thumbnailClickRatePercent": 4.33
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "DdvR0LbYUjQ",
+      "thumbnailImpressions": 128,
+      "thumbnailClickRate": 0.0625,
+      "thumbnailClickRatePercent": 6.25
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "DxRP9ZO2MNY",
+      "thumbnailImpressions": 102,
+      "thumbnailClickRate": 0.03921569,
+      "thumbnailClickRatePercent": 3.92
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "E5slV9w-wfw",
+      "thumbnailImpressions": 5283,
+      "thumbnailClickRate": 0.05356805,
+      "thumbnailClickRatePercent": 5.36
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "EvoV01i7fRw",
+      "thumbnailImpressions": 710,
+      "thumbnailClickRate": 0.05211268,
+      "thumbnailClickRatePercent": 5.21
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "HJbI9RGGR2s",
+      "thumbnailImpressions": 37,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "HgCgwKqeJBI",
+      "thumbnailImpressions": 368,
+      "thumbnailClickRate": 0.05706522,
+      "thumbnailClickRatePercent": 5.71
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "Hj9mgv4CHcg",
+      "thumbnailImpressions": 202,
+      "thumbnailClickRate": 0.04950495,
+      "thumbnailClickRatePercent": 4.95
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "JVNpkPsotMU",
+      "thumbnailImpressions": 13,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "K4mQYWHpcUI",
+      "thumbnailImpressions": 18,
+      "thumbnailClickRate": 0.05555556,
+      "thumbnailClickRatePercent": 5.56
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "KznIB6FNmAA",
+      "thumbnailImpressions": 67,
+      "thumbnailClickRate": 0.01492537,
+      "thumbnailClickRatePercent": 1.49
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "LMDZec3o3-g",
+      "thumbnailImpressions": 19,
+      "thumbnailClickRate": 0.05263158,
+      "thumbnailClickRatePercent": 5.26
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "Mlo6Kul8iXA",
+      "thumbnailImpressions": 63,
+      "thumbnailClickRate": 0.12698413,
+      "thumbnailClickRatePercent": 12.7
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "PiikNxCE5_Q",
+      "thumbnailImpressions": 20,
+      "thumbnailClickRate": 0.05,
+      "thumbnailClickRatePercent": 5.0
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "PmD_nggctn4",
+      "thumbnailImpressions": 4186,
+      "thumbnailClickRate": 0.03320592,
+      "thumbnailClickRatePercent": 3.32
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "S4tXGHeKBHs",
+      "thumbnailImpressions": 679,
+      "thumbnailClickRate": 0.06038292,
+      "thumbnailClickRatePercent": 6.04
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "SlDTZdCoX7w",
+      "thumbnailImpressions": 182,
+      "thumbnailClickRate": 0.07692308,
+      "thumbnailClickRatePercent": 7.69
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "WbeCqEWDyXM",
+      "thumbnailImpressions": 1050,
+      "thumbnailClickRate": 0.07333333,
+      "thumbnailClickRatePercent": 7.33
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "Xe3neeRaAxk",
+      "thumbnailImpressions": 589,
+      "thumbnailClickRate": 0.05772496,
+      "thumbnailClickRatePercent": 5.77
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "Xwk2_eLzjrs",
+      "thumbnailImpressions": 202,
+      "thumbnailClickRate": 0.03960396,
+      "thumbnailClickRatePercent": 3.96
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "ZNhniw4DI7U",
+      "thumbnailImpressions": 500,
+      "thumbnailClickRate": 0.06,
+      "thumbnailClickRatePercent": 6.0
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "_l7l5BH4h_s",
+      "thumbnailImpressions": 177,
+      "thumbnailClickRate": 0.0960452,
+      "thumbnailClickRatePercent": 9.6
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "a1tQY33iFmM",
+      "thumbnailImpressions": 18,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "a9U4uap71ME",
+      "thumbnailImpressions": 207,
+      "thumbnailClickRate": 0.06280193,
+      "thumbnailClickRatePercent": 6.28
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "aSN5lIcZzYk",
+      "thumbnailImpressions": 23,
+      "thumbnailClickRate": 0.04347826,
+      "thumbnailClickRatePercent": 4.35
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "dhys8ycR5Iw",
+      "thumbnailImpressions": 156,
+      "thumbnailClickRate": 0.05769231,
+      "thumbnailClickRatePercent": 5.77
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "g1GPX8SlOmU",
+      "thumbnailImpressions": 137,
+      "thumbnailClickRate": 0.0729927,
+      "thumbnailClickRatePercent": 7.3
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "i0EnUe6eS18",
+      "thumbnailImpressions": 363,
+      "thumbnailClickRate": 0.04683196,
+      "thumbnailClickRatePercent": 4.68
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "jpVlOkTHx-I",
+      "thumbnailImpressions": 61,
+      "thumbnailClickRate": 0.01639344,
+      "thumbnailClickRatePercent": 1.64
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "lcTtcqjTLlI",
+      "thumbnailImpressions": 17,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "m1jU2iwTG5U",
+      "thumbnailImpressions": 70,
+      "thumbnailClickRate": 0.01428571,
+      "thumbnailClickRatePercent": 1.43
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "nwSAdhywTsI",
+      "thumbnailImpressions": 150,
+      "thumbnailClickRate": 0.07333333,
+      "thumbnailClickRatePercent": 7.33
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "oeV7MAVhGCI",
+      "thumbnailImpressions": 6527,
+      "thumbnailClickRate": 0.04963996,
+      "thumbnailClickRatePercent": 4.96
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "ofsatFwAMhQ",
+      "thumbnailImpressions": 243,
+      "thumbnailClickRate": 0.0781893,
+      "thumbnailClickRatePercent": 7.82
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "pE6Pi35mojw",
+      "thumbnailImpressions": 586,
+      "thumbnailClickRate": 0.05972696,
+      "thumbnailClickRatePercent": 5.97
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "rSNhDgGJvPU",
+      "thumbnailImpressions": 423,
+      "thumbnailClickRate": 0.06619385,
+      "thumbnailClickRatePercent": 6.62
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "rhjfm4mDbNo",
+      "thumbnailImpressions": 46,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "shVv0BqrKkw",
+      "thumbnailImpressions": 46,
+      "thumbnailClickRate": 0.02173913,
+      "thumbnailClickRatePercent": 2.17
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "sqwCRZgMQ-E",
+      "thumbnailImpressions": 424,
+      "thumbnailClickRate": 0.09433962,
+      "thumbnailClickRatePercent": 9.43
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "t04C_Fyj2Bs",
+      "thumbnailImpressions": 1217,
+      "thumbnailClickRate": 0.08463435,
+      "thumbnailClickRatePercent": 8.46
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "ueHZP7Pw6aI",
+      "thumbnailImpressions": 74,
+      "thumbnailClickRate": 0.06756757,
+      "thumbnailClickRatePercent": 6.76
+    },
+    {
+      "date": "2026-12-03",
+      "videoId": "xJT3fT7echE",
+      "thumbnailImpressions": 29,
       "thumbnailClickRate": 0.0,
       "thumbnailClickRatePercent": 0.0
     },
@@ -17183,6 +18850,370 @@
       "thumbnailClickRatePercent": 0.0
     },
     {
+      "date": "2026-12-09",
+      "videoId": "-qgYTN66khU",
+      "thumbnailImpressions": 181,
+      "thumbnailClickRate": 0.02762431,
+      "thumbnailClickRatePercent": 2.76
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "0hBOS6GVWsY",
+      "thumbnailImpressions": 117,
+      "thumbnailClickRate": 0.07692308,
+      "thumbnailClickRatePercent": 7.69
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "1dS5fjI-oa0",
+      "thumbnailImpressions": 58,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "2Z68jSocsVk",
+      "thumbnailImpressions": 91,
+      "thumbnailClickRate": 0.03296703,
+      "thumbnailClickRatePercent": 3.3
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "2b_XBGYqJVU",
+      "thumbnailImpressions": 98,
+      "thumbnailClickRate": 0.04081633,
+      "thumbnailClickRatePercent": 4.08
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "3AQw6eUmK58",
+      "thumbnailImpressions": 12,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "5j6o2IbvnBc",
+      "thumbnailImpressions": 322,
+      "thumbnailClickRate": 0.05590062,
+      "thumbnailClickRatePercent": 5.59
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "B75t0LqJUSg",
+      "thumbnailImpressions": 36,
+      "thumbnailClickRate": 0.02777778,
+      "thumbnailClickRatePercent": 2.78
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "Bf2qzR_rHro",
+      "thumbnailImpressions": 105,
+      "thumbnailClickRate": 0.01904762,
+      "thumbnailClickRatePercent": 1.9
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "D88Zd_OvaSs",
+      "thumbnailImpressions": 196,
+      "thumbnailClickRate": 0.05612245,
+      "thumbnailClickRatePercent": 5.61
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "DdvR0LbYUjQ",
+      "thumbnailImpressions": 149,
+      "thumbnailClickRate": 0.06711409,
+      "thumbnailClickRatePercent": 6.71
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "DxRP9ZO2MNY",
+      "thumbnailImpressions": 120,
+      "thumbnailClickRate": 0.10833333,
+      "thumbnailClickRatePercent": 10.83
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "E5slV9w-wfw",
+      "thumbnailImpressions": 1892,
+      "thumbnailClickRate": 0.07135307,
+      "thumbnailClickRatePercent": 7.14
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "EvoV01i7fRw",
+      "thumbnailImpressions": 615,
+      "thumbnailClickRate": 0.02113821,
+      "thumbnailClickRatePercent": 2.11
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "HJbI9RGGR2s",
+      "thumbnailImpressions": 38,
+      "thumbnailClickRate": 0.05263158,
+      "thumbnailClickRatePercent": 5.26
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "HgCgwKqeJBI",
+      "thumbnailImpressions": 153,
+      "thumbnailClickRate": 0.05882353,
+      "thumbnailClickRatePercent": 5.88
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "Hj9mgv4CHcg",
+      "thumbnailImpressions": 193,
+      "thumbnailClickRate": 0.07772021,
+      "thumbnailClickRatePercent": 7.77
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "JVNpkPsotMU",
+      "thumbnailImpressions": 7,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "K4mQYWHpcUI",
+      "thumbnailImpressions": 29,
+      "thumbnailClickRate": 0.03448276,
+      "thumbnailClickRatePercent": 3.45
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "KznIB6FNmAA",
+      "thumbnailImpressions": 53,
+      "thumbnailClickRate": 0.01886792,
+      "thumbnailClickRatePercent": 1.89
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "LMDZec3o3-g",
+      "thumbnailImpressions": 13,
+      "thumbnailClickRate": 0.07692308,
+      "thumbnailClickRatePercent": 7.69
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "Mlo6Kul8iXA",
+      "thumbnailImpressions": 149,
+      "thumbnailClickRate": 0.0738255,
+      "thumbnailClickRatePercent": 7.38
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "PiikNxCE5_Q",
+      "thumbnailImpressions": 23,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "PmD_nggctn4",
+      "thumbnailImpressions": 2199,
+      "thumbnailClickRate": 0.04547522,
+      "thumbnailClickRatePercent": 4.55
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "S4tXGHeKBHs",
+      "thumbnailImpressions": 548,
+      "thumbnailClickRate": 0.05291971,
+      "thumbnailClickRatePercent": 5.29
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "SlDTZdCoX7w",
+      "thumbnailImpressions": 148,
+      "thumbnailClickRate": 0.08108108,
+      "thumbnailClickRatePercent": 8.11
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "WbeCqEWDyXM",
+      "thumbnailImpressions": 724,
+      "thumbnailClickRate": 0.06906077,
+      "thumbnailClickRatePercent": 6.91
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "Xe3neeRaAxk",
+      "thumbnailImpressions": 175,
+      "thumbnailClickRate": 0.05714286,
+      "thumbnailClickRatePercent": 5.71
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "Xwk2_eLzjrs",
+      "thumbnailImpressions": 153,
+      "thumbnailClickRate": 0.03921569,
+      "thumbnailClickRatePercent": 3.92
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "ZNhniw4DI7U",
+      "thumbnailImpressions": 201,
+      "thumbnailClickRate": 0.06965174,
+      "thumbnailClickRatePercent": 6.97
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "_l7l5BH4h_s",
+      "thumbnailImpressions": 232,
+      "thumbnailClickRate": 0.06034483,
+      "thumbnailClickRatePercent": 6.03
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "a1tQY33iFmM",
+      "thumbnailImpressions": 13,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "a9U4uap71ME",
+      "thumbnailImpressions": 193,
+      "thumbnailClickRate": 0.07772021,
+      "thumbnailClickRatePercent": 7.77
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "aSN5lIcZzYk",
+      "thumbnailImpressions": 15,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "afTxIpNNS_4",
+      "thumbnailImpressions": 487,
+      "thumbnailClickRate": 0.05749487,
+      "thumbnailClickRatePercent": 5.75
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "dhys8ycR5Iw",
+      "thumbnailImpressions": 188,
+      "thumbnailClickRate": 0.06914894,
+      "thumbnailClickRatePercent": 6.91
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "g1GPX8SlOmU",
+      "thumbnailImpressions": 90,
+      "thumbnailClickRate": 0.07777778,
+      "thumbnailClickRatePercent": 7.78
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "i0EnUe6eS18",
+      "thumbnailImpressions": 91,
+      "thumbnailClickRate": 0.05494505,
+      "thumbnailClickRatePercent": 5.49
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "jpVlOkTHx-I",
+      "thumbnailImpressions": 66,
+      "thumbnailClickRate": 0.06060606,
+      "thumbnailClickRatePercent": 6.06
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "lcTtcqjTLlI",
+      "thumbnailImpressions": 16,
+      "thumbnailClickRate": 0.0625,
+      "thumbnailClickRatePercent": 6.25
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "m1jU2iwTG5U",
+      "thumbnailImpressions": 64,
+      "thumbnailClickRate": 0.015625,
+      "thumbnailClickRatePercent": 1.56
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "nwSAdhywTsI",
+      "thumbnailImpressions": 120,
+      "thumbnailClickRate": 0.06666667,
+      "thumbnailClickRatePercent": 6.67
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "oeV7MAVhGCI",
+      "thumbnailImpressions": 1030,
+      "thumbnailClickRate": 0.05339806,
+      "thumbnailClickRatePercent": 5.34
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "ofsatFwAMhQ",
+      "thumbnailImpressions": 215,
+      "thumbnailClickRate": 0.05581395,
+      "thumbnailClickRatePercent": 5.58
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "pE6Pi35mojw",
+      "thumbnailImpressions": 676,
+      "thumbnailClickRate": 0.05177515,
+      "thumbnailClickRatePercent": 5.18
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "rSNhDgGJvPU",
+      "thumbnailImpressions": 463,
+      "thumbnailClickRate": 0.05831533,
+      "thumbnailClickRatePercent": 5.83
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "rhjfm4mDbNo",
+      "thumbnailImpressions": 42,
+      "thumbnailClickRate": 0.07142857,
+      "thumbnailClickRatePercent": 7.14
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "shVv0BqrKkw",
+      "thumbnailImpressions": 47,
+      "thumbnailClickRate": 0.08510638,
+      "thumbnailClickRatePercent": 8.51
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "sqwCRZgMQ-E",
+      "thumbnailImpressions": 436,
+      "thumbnailClickRate": 0.06880734,
+      "thumbnailClickRatePercent": 6.88
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "t04C_Fyj2Bs",
+      "thumbnailImpressions": 1259,
+      "thumbnailClickRate": 0.07545671,
+      "thumbnailClickRatePercent": 7.55
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "ueHZP7Pw6aI",
+      "thumbnailImpressions": 76,
+      "thumbnailClickRate": 0.13157895,
+      "thumbnailClickRatePercent": 13.16
+    },
+    {
+      "date": "2026-12-09",
+      "videoId": "xJT3fT7echE",
+      "thumbnailImpressions": 43,
+      "thumbnailClickRate": 0.04651163,
+      "thumbnailClickRatePercent": 4.65
+    },
+    {
       "date": "2026-12-10",
       "videoId": "-qgYTN66khU",
       "thumbnailImpressions": 140,
@@ -18278,6 +20309,377 @@
       "date": "2026-12-13",
       "videoId": "xJT3fT7echE",
       "thumbnailImpressions": 35,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "-qgYTN66khU",
+      "thumbnailImpressions": 155,
+      "thumbnailClickRate": 0.01290323,
+      "thumbnailClickRatePercent": 1.29
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "0hBOS6GVWsY",
+      "thumbnailImpressions": 123,
+      "thumbnailClickRate": 0.07317073,
+      "thumbnailClickRatePercent": 7.32
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "1dS5fjI-oa0",
+      "thumbnailImpressions": 40,
+      "thumbnailClickRate": 0.025,
+      "thumbnailClickRatePercent": 2.5
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "2Z68jSocsVk",
+      "thumbnailImpressions": 120,
+      "thumbnailClickRate": 0.08333333,
+      "thumbnailClickRatePercent": 8.33
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "2b_XBGYqJVU",
+      "thumbnailImpressions": 110,
+      "thumbnailClickRate": 0.05454545,
+      "thumbnailClickRatePercent": 5.45
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "3AQw6eUmK58",
+      "thumbnailImpressions": 9,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "5j6o2IbvnBc",
+      "thumbnailImpressions": 316,
+      "thumbnailClickRate": 0.03164557,
+      "thumbnailClickRatePercent": 3.16
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "B75t0LqJUSg",
+      "thumbnailImpressions": 29,
+      "thumbnailClickRate": 0.06896552,
+      "thumbnailClickRatePercent": 6.9
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "Bf2qzR_rHro",
+      "thumbnailImpressions": 61,
+      "thumbnailClickRate": 0.03278689,
+      "thumbnailClickRatePercent": 3.28
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "D88Zd_OvaSs",
+      "thumbnailImpressions": 200,
+      "thumbnailClickRate": 0.13,
+      "thumbnailClickRatePercent": 13.0
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "DdvR0LbYUjQ",
+      "thumbnailImpressions": 111,
+      "thumbnailClickRate": 0.02702703,
+      "thumbnailClickRatePercent": 2.7
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "DxRP9ZO2MNY",
+      "thumbnailImpressions": 94,
+      "thumbnailClickRate": 0.06382979,
+      "thumbnailClickRatePercent": 6.38
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "E5slV9w-wfw",
+      "thumbnailImpressions": 1286,
+      "thumbnailClickRate": 0.05520995,
+      "thumbnailClickRatePercent": 5.52
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "EvoV01i7fRw",
+      "thumbnailImpressions": 572,
+      "thumbnailClickRate": 0.04895105,
+      "thumbnailClickRatePercent": 4.9
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "HJbI9RGGR2s",
+      "thumbnailImpressions": 11,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "HgCgwKqeJBI",
+      "thumbnailImpressions": 208,
+      "thumbnailClickRate": 0.05288462,
+      "thumbnailClickRatePercent": 5.29
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "Hj9mgv4CHcg",
+      "thumbnailImpressions": 167,
+      "thumbnailClickRate": 0.08383234,
+      "thumbnailClickRatePercent": 8.38
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "JVNpkPsotMU",
+      "thumbnailImpressions": 9,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "K4mQYWHpcUI",
+      "thumbnailImpressions": 60,
+      "thumbnailClickRate": 0.03333333,
+      "thumbnailClickRatePercent": 3.33
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "KznIB6FNmAA",
+      "thumbnailImpressions": 44,
+      "thumbnailClickRate": 0.09090909,
+      "thumbnailClickRatePercent": 9.09
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "LMDZec3o3-g",
+      "thumbnailImpressions": 19,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "Mlo6Kul8iXA",
+      "thumbnailImpressions": 122,
+      "thumbnailClickRate": 0.04098361,
+      "thumbnailClickRatePercent": 4.1
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "PiikNxCE5_Q",
+      "thumbnailImpressions": 13,
+      "thumbnailClickRate": 0.07692308,
+      "thumbnailClickRatePercent": 7.69
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "PmD_nggctn4",
+      "thumbnailImpressions": 1974,
+      "thumbnailClickRate": 0.04154002,
+      "thumbnailClickRatePercent": 4.15
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "S4tXGHeKBHs",
+      "thumbnailImpressions": 680,
+      "thumbnailClickRate": 0.07058824,
+      "thumbnailClickRatePercent": 7.06
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "SlDTZdCoX7w",
+      "thumbnailImpressions": 138,
+      "thumbnailClickRate": 0.05797101,
+      "thumbnailClickRatePercent": 5.8
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "WbeCqEWDyXM",
+      "thumbnailImpressions": 760,
+      "thumbnailClickRate": 0.07236842,
+      "thumbnailClickRatePercent": 7.24
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "Xe3neeRaAxk",
+      "thumbnailImpressions": 85,
+      "thumbnailClickRate": 0.02352941,
+      "thumbnailClickRatePercent": 2.35
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "Xwk2_eLzjrs",
+      "thumbnailImpressions": 148,
+      "thumbnailClickRate": 0.03378378,
+      "thumbnailClickRatePercent": 3.38
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "ZNhniw4DI7U",
+      "thumbnailImpressions": 162,
+      "thumbnailClickRate": 0.07407407,
+      "thumbnailClickRatePercent": 7.41
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "_l7l5BH4h_s",
+      "thumbnailImpressions": 129,
+      "thumbnailClickRate": 0.04651163,
+      "thumbnailClickRatePercent": 4.65
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "a1tQY33iFmM",
+      "thumbnailImpressions": 11,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "a9U4uap71ME",
+      "thumbnailImpressions": 128,
+      "thumbnailClickRate": 0.0078125,
+      "thumbnailClickRatePercent": 0.78
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "aSN5lIcZzYk",
+      "thumbnailImpressions": 9,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "afTxIpNNS_4",
+      "thumbnailImpressions": 326,
+      "thumbnailClickRate": 0.06134969,
+      "thumbnailClickRatePercent": 6.13
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "dhys8ycR5Iw",
+      "thumbnailImpressions": 107,
+      "thumbnailClickRate": 0.05607477,
+      "thumbnailClickRatePercent": 5.61
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "g1GPX8SlOmU",
+      "thumbnailImpressions": 112,
+      "thumbnailClickRate": 0.08035714,
+      "thumbnailClickRatePercent": 8.04
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "i0EnUe6eS18",
+      "thumbnailImpressions": 132,
+      "thumbnailClickRate": 0.02272727,
+      "thumbnailClickRatePercent": 2.27
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "jpVlOkTHx-I",
+      "thumbnailImpressions": 40,
+      "thumbnailClickRate": 0.075,
+      "thumbnailClickRatePercent": 7.5
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "lcTtcqjTLlI",
+      "thumbnailImpressions": 17,
+      "thumbnailClickRate": 0.05882353,
+      "thumbnailClickRatePercent": 5.88
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "m1jU2iwTG5U",
+      "thumbnailImpressions": 45,
+      "thumbnailClickRate": 0.08888889,
+      "thumbnailClickRatePercent": 8.89
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "mWKjuzndHLw",
+      "thumbnailImpressions": 17144,
+      "thumbnailClickRate": 0.04538031,
+      "thumbnailClickRatePercent": 4.54
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "nwSAdhywTsI",
+      "thumbnailImpressions": 132,
+      "thumbnailClickRate": 0.0530303,
+      "thumbnailClickRatePercent": 5.3
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "oeV7MAVhGCI",
+      "thumbnailImpressions": 1012,
+      "thumbnailClickRate": 0.07509881,
+      "thumbnailClickRatePercent": 7.51
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "ofsatFwAMhQ",
+      "thumbnailImpressions": 171,
+      "thumbnailClickRate": 0.05847953,
+      "thumbnailClickRatePercent": 5.85
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "pE6Pi35mojw",
+      "thumbnailImpressions": 341,
+      "thumbnailClickRate": 0.06744868,
+      "thumbnailClickRatePercent": 6.74
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "rSNhDgGJvPU",
+      "thumbnailImpressions": 515,
+      "thumbnailClickRate": 0.05242718,
+      "thumbnailClickRatePercent": 5.24
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "rhjfm4mDbNo",
+      "thumbnailImpressions": 55,
+      "thumbnailClickRate": 0.05454545,
+      "thumbnailClickRatePercent": 5.45
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "shVv0BqrKkw",
+      "thumbnailImpressions": 30,
+      "thumbnailClickRate": 0.06666667,
+      "thumbnailClickRatePercent": 6.67
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "sqwCRZgMQ-E",
+      "thumbnailImpressions": 733,
+      "thumbnailClickRate": 0.06821282,
+      "thumbnailClickRatePercent": 6.82
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "t04C_Fyj2Bs",
+      "thumbnailImpressions": 3705,
+      "thumbnailClickRate": 0.05236167,
+      "thumbnailClickRatePercent": 5.24
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "ueHZP7Pw6aI",
+      "thumbnailImpressions": 52,
+      "thumbnailClickRate": 0.05769231,
+      "thumbnailClickRatePercent": 5.77
+    },
+    {
+      "date": "2026-12-14",
+      "videoId": "xJT3fT7echE",
+      "thumbnailImpressions": 20,
       "thumbnailClickRate": 0.0,
       "thumbnailClickRatePercent": 0.0
     },
@@ -19416,6 +21818,384 @@
       "thumbnailClickRatePercent": 0.0
     },
     {
+      "date": "2026-12-19",
+      "videoId": "-qgYTN66khU",
+      "thumbnailImpressions": 152,
+      "thumbnailClickRate": 0.03947368,
+      "thumbnailClickRatePercent": 3.95
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "0ctzuKTbklM",
+      "thumbnailImpressions": 2147,
+      "thumbnailClickRate": 0.04052166,
+      "thumbnailClickRatePercent": 4.05
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "0hBOS6GVWsY",
+      "thumbnailImpressions": 238,
+      "thumbnailClickRate": 0.02521008,
+      "thumbnailClickRatePercent": 2.52
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "1dS5fjI-oa0",
+      "thumbnailImpressions": 71,
+      "thumbnailClickRate": 0.05633803,
+      "thumbnailClickRatePercent": 5.63
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "2Z68jSocsVk",
+      "thumbnailImpressions": 161,
+      "thumbnailClickRate": 0.05590062,
+      "thumbnailClickRatePercent": 5.59
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "2b_XBGYqJVU",
+      "thumbnailImpressions": 112,
+      "thumbnailClickRate": 0.05357143,
+      "thumbnailClickRatePercent": 5.36
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "3AQw6eUmK58",
+      "thumbnailImpressions": 4,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "5j6o2IbvnBc",
+      "thumbnailImpressions": 249,
+      "thumbnailClickRate": 0.02811245,
+      "thumbnailClickRatePercent": 2.81
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "B75t0LqJUSg",
+      "thumbnailImpressions": 24,
+      "thumbnailClickRate": 0.125,
+      "thumbnailClickRatePercent": 12.5
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "Bf2qzR_rHro",
+      "thumbnailImpressions": 73,
+      "thumbnailClickRate": 0.04109589,
+      "thumbnailClickRatePercent": 4.11
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "D88Zd_OvaSs",
+      "thumbnailImpressions": 208,
+      "thumbnailClickRate": 0.07211538,
+      "thumbnailClickRatePercent": 7.21
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "DdvR0LbYUjQ",
+      "thumbnailImpressions": 462,
+      "thumbnailClickRate": 0.05411255,
+      "thumbnailClickRatePercent": 5.41
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "DxRP9ZO2MNY",
+      "thumbnailImpressions": 89,
+      "thumbnailClickRate": 0.08988764,
+      "thumbnailClickRatePercent": 8.99
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "E5slV9w-wfw",
+      "thumbnailImpressions": 684,
+      "thumbnailClickRate": 0.08918129,
+      "thumbnailClickRatePercent": 8.92
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "EvoV01i7fRw",
+      "thumbnailImpressions": 529,
+      "thumbnailClickRate": 0.03402647,
+      "thumbnailClickRatePercent": 3.4
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "HJbI9RGGR2s",
+      "thumbnailImpressions": 200,
+      "thumbnailClickRate": 0.07,
+      "thumbnailClickRatePercent": 7.0
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "HgCgwKqeJBI",
+      "thumbnailImpressions": 109,
+      "thumbnailClickRate": 0.03669725,
+      "thumbnailClickRatePercent": 3.67
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "Hj9mgv4CHcg",
+      "thumbnailImpressions": 310,
+      "thumbnailClickRate": 0.08387097,
+      "thumbnailClickRatePercent": 8.39
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "JVNpkPsotMU",
+      "thumbnailImpressions": 3,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "K4mQYWHpcUI",
+      "thumbnailImpressions": 14,
+      "thumbnailClickRate": 0.07142857,
+      "thumbnailClickRatePercent": 7.14
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "KznIB6FNmAA",
+      "thumbnailImpressions": 39,
+      "thumbnailClickRate": 0.02564103,
+      "thumbnailClickRatePercent": 2.56
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "LMDZec3o3-g",
+      "thumbnailImpressions": 229,
+      "thumbnailClickRate": 0.04803493,
+      "thumbnailClickRatePercent": 4.8
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "Mlo6Kul8iXA",
+      "thumbnailImpressions": 79,
+      "thumbnailClickRate": 0.01265823,
+      "thumbnailClickRatePercent": 1.27
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "PiikNxCE5_Q",
+      "thumbnailImpressions": 20,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "PmD_nggctn4",
+      "thumbnailImpressions": 1591,
+      "thumbnailClickRate": 0.04148334,
+      "thumbnailClickRatePercent": 4.15
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "S4tXGHeKBHs",
+      "thumbnailImpressions": 796,
+      "thumbnailClickRate": 0.06532663,
+      "thumbnailClickRatePercent": 6.53
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "SlDTZdCoX7w",
+      "thumbnailImpressions": 868,
+      "thumbnailClickRate": 0.06797235,
+      "thumbnailClickRatePercent": 6.8
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "WbeCqEWDyXM",
+      "thumbnailImpressions": 710,
+      "thumbnailClickRate": 0.06619718,
+      "thumbnailClickRatePercent": 6.62
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "Xe3neeRaAxk",
+      "thumbnailImpressions": 68,
+      "thumbnailClickRate": 0.02941176,
+      "thumbnailClickRatePercent": 2.94
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "Xwk2_eLzjrs",
+      "thumbnailImpressions": 68,
+      "thumbnailClickRate": 0.01470588,
+      "thumbnailClickRatePercent": 1.47
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "ZNhniw4DI7U",
+      "thumbnailImpressions": 148,
+      "thumbnailClickRate": 0.09459459,
+      "thumbnailClickRatePercent": 9.46
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "_l7l5BH4h_s",
+      "thumbnailImpressions": 219,
+      "thumbnailClickRate": 0.05936073,
+      "thumbnailClickRatePercent": 5.94
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "a1tQY33iFmM",
+      "thumbnailImpressions": 5,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "a9U4uap71ME",
+      "thumbnailImpressions": 134,
+      "thumbnailClickRate": 0.05223881,
+      "thumbnailClickRatePercent": 5.22
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "aSN5lIcZzYk",
+      "thumbnailImpressions": 16,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "afTxIpNNS_4",
+      "thumbnailImpressions": 474,
+      "thumbnailClickRate": 0.05274262,
+      "thumbnailClickRatePercent": 5.27
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "dhys8ycR5Iw",
+      "thumbnailImpressions": 123,
+      "thumbnailClickRate": 0.08943089,
+      "thumbnailClickRatePercent": 8.94
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "g1GPX8SlOmU",
+      "thumbnailImpressions": 46,
+      "thumbnailClickRate": 0.13043478,
+      "thumbnailClickRatePercent": 13.04
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "i0EnUe6eS18",
+      "thumbnailImpressions": 52,
+      "thumbnailClickRate": 0.05769231,
+      "thumbnailClickRatePercent": 5.77
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "jpVlOkTHx-I",
+      "thumbnailImpressions": 36,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "lcTtcqjTLlI",
+      "thumbnailImpressions": 14,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "m1jU2iwTG5U",
+      "thumbnailImpressions": 53,
+      "thumbnailClickRate": 0.05660377,
+      "thumbnailClickRatePercent": 5.66
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "mWKjuzndHLw",
+      "thumbnailImpressions": 321,
+      "thumbnailClickRate": 0.03738318,
+      "thumbnailClickRatePercent": 3.74
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "nwSAdhywTsI",
+      "thumbnailImpressions": 147,
+      "thumbnailClickRate": 0.04761905,
+      "thumbnailClickRatePercent": 4.76
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "oeV7MAVhGCI",
+      "thumbnailImpressions": 995,
+      "thumbnailClickRate": 0.06030151,
+      "thumbnailClickRatePercent": 6.03
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "ofsatFwAMhQ",
+      "thumbnailImpressions": 210,
+      "thumbnailClickRate": 0.05238095,
+      "thumbnailClickRatePercent": 5.24
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "pE6Pi35mojw",
+      "thumbnailImpressions": 489,
+      "thumbnailClickRate": 0.06339468,
+      "thumbnailClickRatePercent": 6.34
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "rSNhDgGJvPU",
+      "thumbnailImpressions": 250,
+      "thumbnailClickRate": 0.064,
+      "thumbnailClickRatePercent": 6.4
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "rhjfm4mDbNo",
+      "thumbnailImpressions": 27,
+      "thumbnailClickRate": 0.07407407,
+      "thumbnailClickRatePercent": 7.41
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "shVv0BqrKkw",
+      "thumbnailImpressions": 44,
+      "thumbnailClickRate": 0.02272727,
+      "thumbnailClickRatePercent": 2.27
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "sqwCRZgMQ-E",
+      "thumbnailImpressions": 585,
+      "thumbnailClickRate": 0.06495726,
+      "thumbnailClickRatePercent": 6.5
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "t04C_Fyj2Bs",
+      "thumbnailImpressions": 1922,
+      "thumbnailClickRate": 0.08168574,
+      "thumbnailClickRatePercent": 8.17
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "ueHZP7Pw6aI",
+      "thumbnailImpressions": 47,
+      "thumbnailClickRate": 0.10638298,
+      "thumbnailClickRatePercent": 10.64
+    },
+    {
+      "date": "2026-12-19",
+      "videoId": "xJT3fT7echE",
+      "thumbnailImpressions": 11,
+      "thumbnailClickRate": 0.0,
+      "thumbnailClickRatePercent": 0.0
+    },
+    {
       "date": "2026-12-21",
       "videoId": "-qgYTN66khU",
       "thumbnailImpressions": 97,
@@ -19796,194 +22576,194 @@
   ],
   "videos": {
     "2b_XBGYqJVU": {
-      "thumbnailImpressions": 3826,
-      "thumbnailClickRate": 0.03136435,
-      "thumbnailClickRatePercent": 3.14
+      "thumbnailImpressions": 4544,
+      "thumbnailClickRate": 0.03433099,
+      "thumbnailClickRatePercent": 3.43
     },
     "3AQw6eUmK58": {
-      "thumbnailImpressions": 1458,
-      "thumbnailClickRate": 0.04320988,
-      "thumbnailClickRatePercent": 4.32
+      "thumbnailImpressions": 1536,
+      "thumbnailClickRate": 0.04231771,
+      "thumbnailClickRatePercent": 4.23
     },
     "B75t0LqJUSg": {
-      "thumbnailImpressions": 3546,
-      "thumbnailClickRate": 0.02791878,
-      "thumbnailClickRatePercent": 2.79
-    },
-    "D88Zd_OvaSs": {
-      "thumbnailImpressions": 19062,
-      "thumbnailClickRate": 0.06253279,
-      "thumbnailClickRatePercent": 6.25
-    },
-    "DdvR0LbYUjQ": {
-      "thumbnailImpressions": 7912,
-      "thumbnailClickRate": 0.04866026,
-      "thumbnailClickRatePercent": 4.87
-    },
-    "EvoV01i7fRw": {
-      "thumbnailImpressions": 49842,
-      "thumbnailClickRate": 0.04470126,
-      "thumbnailClickRatePercent": 4.47
-    },
-    "HJbI9RGGR2s": {
-      "thumbnailImpressions": 4218,
-      "thumbnailClickRate": 0.02916074,
+      "thumbnailImpressions": 3801,
+      "thumbnailClickRate": 0.02920284,
       "thumbnailClickRatePercent": 2.92
     },
+    "D88Zd_OvaSs": {
+      "thumbnailImpressions": 20587,
+      "thumbnailClickRate": 0.06290377,
+      "thumbnailClickRatePercent": 6.29
+    },
+    "DdvR0LbYUjQ": {
+      "thumbnailImpressions": 9039,
+      "thumbnailClickRate": 0.04900985,
+      "thumbnailClickRatePercent": 4.9
+    },
+    "EvoV01i7fRw": {
+      "thumbnailImpressions": 54920,
+      "thumbnailClickRate": 0.04444647,
+      "thumbnailClickRatePercent": 4.44
+    },
+    "HJbI9RGGR2s": {
+      "thumbnailImpressions": 4594,
+      "thumbnailClickRate": 0.03047453,
+      "thumbnailClickRatePercent": 3.05
+    },
     "HgCgwKqeJBI": {
-      "thumbnailImpressions": 9939,
-      "thumbnailClickRate": 0.05282221,
-      "thumbnailClickRatePercent": 5.28
+      "thumbnailImpressions": 12318,
+      "thumbnailClickRate": 0.05390485,
+      "thumbnailClickRatePercent": 5.39
     },
     "JVNpkPsotMU": {
-      "thumbnailImpressions": 991,
-      "thumbnailClickRate": 0.04339051,
-      "thumbnailClickRatePercent": 4.34
+      "thumbnailImpressions": 1056,
+      "thumbnailClickRate": 0.04450758,
+      "thumbnailClickRatePercent": 4.45
     },
     "K4mQYWHpcUI": {
-      "thumbnailImpressions": 2808,
-      "thumbnailClickRate": 0.04700855,
-      "thumbnailClickRatePercent": 4.7
+      "thumbnailImpressions": 3035,
+      "thumbnailClickRate": 0.0461285,
+      "thumbnailClickRatePercent": 4.61
     },
     "KznIB6FNmAA": {
-      "thumbnailImpressions": 9297,
-      "thumbnailClickRate": 0.04323976,
-      "thumbnailClickRatePercent": 4.32
+      "thumbnailImpressions": 10583,
+      "thumbnailClickRate": 0.04393839,
+      "thumbnailClickRatePercent": 4.39
     },
     "LMDZec3o3-g": {
-      "thumbnailImpressions": 1632,
-      "thumbnailClickRate": 0.03492647,
-      "thumbnailClickRatePercent": 3.49
+      "thumbnailImpressions": 1975,
+      "thumbnailClickRate": 0.03594937,
+      "thumbnailClickRatePercent": 3.59
     },
     "PiikNxCE5_Q": {
-      "thumbnailImpressions": 3846,
-      "thumbnailClickRate": 0.04082163,
-      "thumbnailClickRatePercent": 4.08
+      "thumbnailImpressions": 3984,
+      "thumbnailClickRate": 0.04016064,
+      "thumbnailClickRatePercent": 4.02
     },
     "PmD_nggctn4": {
-      "thumbnailImpressions": 140520,
-      "thumbnailClickRate": 0.04494734,
-      "thumbnailClickRatePercent": 4.49
+      "thumbnailImpressions": 160290,
+      "thumbnailClickRate": 0.04456298,
+      "thumbnailClickRatePercent": 4.46
     },
     "S4tXGHeKBHs": {
-      "thumbnailImpressions": 35771,
-      "thumbnailClickRate": 0.06186576,
+      "thumbnailImpressions": 39759,
+      "thumbnailClickRate": 0.06189794,
       "thumbnailClickRatePercent": 6.19
     },
     "SlDTZdCoX7w": {
-      "thumbnailImpressions": 20839,
-      "thumbnailClickRate": 0.06938913,
-      "thumbnailClickRatePercent": 6.94
+      "thumbnailImpressions": 22703,
+      "thumbnailClickRate": 0.06950623,
+      "thumbnailClickRatePercent": 6.95
     },
     "_l7l5BH4h_s": {
-      "thumbnailImpressions": 28845,
-      "thumbnailClickRate": 0.08153926,
-      "thumbnailClickRatePercent": 8.15
+      "thumbnailImpressions": 30477,
+      "thumbnailClickRate": 0.08088066,
+      "thumbnailClickRatePercent": 8.09
     },
     "a1tQY33iFmM": {
-      "thumbnailImpressions": 2668,
-      "thumbnailClickRate": 0.04422789,
-      "thumbnailClickRatePercent": 4.42
+      "thumbnailImpressions": 2793,
+      "thumbnailClickRate": 0.04403867,
+      "thumbnailClickRatePercent": 4.4
     },
     "a9U4uap71ME": {
-      "thumbnailImpressions": 14114,
-      "thumbnailClickRate": 0.05271362,
-      "thumbnailClickRatePercent": 5.27
+      "thumbnailImpressions": 15311,
+      "thumbnailClickRate": 0.05316439,
+      "thumbnailClickRatePercent": 5.32
     },
     "aSN5lIcZzYk": {
-      "thumbnailImpressions": 7225,
-      "thumbnailClickRate": 0.04235294,
-      "thumbnailClickRatePercent": 4.24
+      "thumbnailImpressions": 7368,
+      "thumbnailClickRate": 0.04261672,
+      "thumbnailClickRatePercent": 4.26
     },
     "dhys8ycR5Iw": {
-      "thumbnailImpressions": 19149,
-      "thumbnailClickRate": 0.0513865,
-      "thumbnailClickRatePercent": 5.14
+      "thumbnailImpressions": 20361,
+      "thumbnailClickRate": 0.05215854,
+      "thumbnailClickRatePercent": 5.22
     },
     "g1GPX8SlOmU": {
-      "thumbnailImpressions": 7661,
-      "thumbnailClickRate": 0.06369926,
-      "thumbnailClickRatePercent": 6.37
+      "thumbnailImpressions": 8435,
+      "thumbnailClickRate": 0.06591583,
+      "thumbnailClickRatePercent": 6.59
     },
     "i0EnUe6eS18": {
-      "thumbnailImpressions": 28240,
-      "thumbnailClickRate": 0.05470963,
-      "thumbnailClickRatePercent": 5.47
+      "thumbnailImpressions": 30211,
+      "thumbnailClickRate": 0.05541028,
+      "thumbnailClickRatePercent": 5.54
     },
     "lcTtcqjTLlI": {
-      "thumbnailImpressions": 1723,
-      "thumbnailClickRate": 0.01392919,
-      "thumbnailClickRatePercent": 1.39
+      "thumbnailImpressions": 1855,
+      "thumbnailClickRate": 0.01563342,
+      "thumbnailClickRatePercent": 1.56
     },
     "pE6Pi35mojw": {
-      "thumbnailImpressions": 44461,
-      "thumbnailClickRate": 0.05985021,
-      "thumbnailClickRatePercent": 5.99
+      "thumbnailImpressions": 48087,
+      "thumbnailClickRate": 0.06053611,
+      "thumbnailClickRatePercent": 6.05
     },
     "rSNhDgGJvPU": {
-      "thumbnailImpressions": 24197,
-      "thumbnailClickRate": 0.06104063,
-      "thumbnailClickRatePercent": 6.1
+      "thumbnailImpressions": 30035,
+      "thumbnailClickRate": 0.06116198,
+      "thumbnailClickRatePercent": 6.12
     },
     "shVv0BqrKkw": {
-      "thumbnailImpressions": 6450,
-      "thumbnailClickRate": 0.03736434,
-      "thumbnailClickRatePercent": 3.74
+      "thumbnailImpressions": 6820,
+      "thumbnailClickRate": 0.03768328,
+      "thumbnailClickRatePercent": 3.77
     },
     "t04C_Fyj2Bs": {
-      "thumbnailImpressions": 244494,
-      "thumbnailClickRate": 0.08300817,
-      "thumbnailClickRatePercent": 8.3
+      "thumbnailImpressions": 256293,
+      "thumbnailClickRate": 0.08253444,
+      "thumbnailClickRatePercent": 8.25
     },
     "ueHZP7Pw6aI": {
-      "thumbnailImpressions": 13897,
-      "thumbnailClickRate": 0.05037058,
-      "thumbnailClickRatePercent": 5.04
+      "thumbnailImpressions": 14386,
+      "thumbnailClickRate": 0.05074378,
+      "thumbnailClickRatePercent": 5.07
     },
     "m1jU2iwTG5U": {
-      "thumbnailImpressions": 54339,
-      "thumbnailClickRate": 0.07348313,
-      "thumbnailClickRatePercent": 7.35
+      "thumbnailImpressions": 54922,
+      "thumbnailClickRate": 0.07326754,
+      "thumbnailClickRatePercent": 7.33
     },
     "oeV7MAVhGCI": {
-      "thumbnailImpressions": 244357,
-      "thumbnailClickRate": 0.06738092,
-      "thumbnailClickRatePercent": 6.74
+      "thumbnailImpressions": 272376,
+      "thumbnailClickRate": 0.06591256,
+      "thumbnailClickRatePercent": 6.59
     },
     "0hBOS6GVWsY": {
-      "thumbnailImpressions": 47119,
-      "thumbnailClickRate": 0.04981006,
-      "thumbnailClickRatePercent": 4.98
+      "thumbnailImpressions": 47973,
+      "thumbnailClickRate": 0.04967378,
+      "thumbnailClickRatePercent": 4.97
     },
     "Hj9mgv4CHcg": {
-      "thumbnailImpressions": 35451,
-      "thumbnailClickRate": 0.05692364,
-      "thumbnailClickRatePercent": 5.69
+      "thumbnailImpressions": 36869,
+      "thumbnailClickRate": 0.05758225,
+      "thumbnailClickRatePercent": 5.76
     },
     "xJT3fT7echE": {
-      "thumbnailImpressions": 5242,
-      "thumbnailClickRate": 0.04616559,
-      "thumbnailClickRatePercent": 4.62
+      "thumbnailImpressions": 5461,
+      "thumbnailClickRate": 0.04559604,
+      "thumbnailClickRatePercent": 4.56
     },
     "jpVlOkTHx-I": {
-      "thumbnailImpressions": 24922,
-      "thumbnailClickRate": 0.03522992,
-      "thumbnailClickRatePercent": 3.52
+      "thumbnailImpressions": 25399,
+      "thumbnailClickRate": 0.03531635,
+      "thumbnailClickRatePercent": 3.53
     },
     "Bf2qzR_rHro": {
-      "thumbnailImpressions": 86849,
-      "thumbnailClickRate": 0.04594181,
-      "thumbnailClickRatePercent": 4.59
+      "thumbnailImpressions": 87531,
+      "thumbnailClickRate": 0.04584661,
+      "thumbnailClickRatePercent": 4.58
     },
     "Mlo6Kul8iXA": {
-      "thumbnailImpressions": 31059,
-      "thumbnailClickRate": 0.05888792,
-      "thumbnailClickRatePercent": 5.89
+      "thumbnailImpressions": 31676,
+      "thumbnailClickRate": 0.05871954,
+      "thumbnailClickRatePercent": 5.87
     },
     "1dS5fjI-oa0": {
-      "thumbnailImpressions": 38440,
-      "thumbnailClickRate": 0.05796046,
-      "thumbnailClickRatePercent": 5.8
+      "thumbnailImpressions": 38860,
+      "thumbnailClickRate": 0.05777149,
+      "thumbnailClickRatePercent": 5.78
     },
     "93Jt59BTjrk": {
       "thumbnailImpressions": 3,
@@ -19991,89 +22771,84 @@
       "thumbnailClickRatePercent": 33.33
     },
     "Xwk2_eLzjrs": {
-      "thumbnailImpressions": 32807,
-      "thumbnailClickRate": 0.05571982,
-      "thumbnailClickRatePercent": 5.57
+      "thumbnailImpressions": 34114,
+      "thumbnailClickRate": 0.05522659,
+      "thumbnailClickRatePercent": 5.52
     },
     "WbeCqEWDyXM": {
-      "thumbnailImpressions": 185557,
-      "thumbnailClickRate": 0.06049354,
-      "thumbnailClickRatePercent": 6.05
+      "thumbnailImpressions": 192501,
+      "thumbnailClickRate": 0.06084644,
+      "thumbnailClickRatePercent": 6.08
     },
     "2Z68jSocsVk": {
-      "thumbnailImpressions": 40904,
-      "thumbnailClickRate": 0.04918834,
-      "thumbnailClickRatePercent": 4.92
+      "thumbnailImpressions": 41838,
+      "thumbnailClickRate": 0.04935704,
+      "thumbnailClickRatePercent": 4.94
     },
     "Xe3neeRaAxk": {
-      "thumbnailImpressions": 79441,
-      "thumbnailClickRate": 0.08329452,
-      "thumbnailClickRatePercent": 8.33
+      "thumbnailImpressions": 83101,
+      "thumbnailClickRate": 0.08267048,
+      "thumbnailClickRatePercent": 8.27
     },
     "DxRP9ZO2MNY": {
-      "thumbnailImpressions": 30895,
-      "thumbnailClickRate": 0.07266548,
+      "thumbnailImpressions": 31671,
+      "thumbnailClickRate": 0.07265321,
       "thumbnailClickRatePercent": 7.27
     },
     "rhjfm4mDbNo": {
-      "thumbnailImpressions": 7686,
-      "thumbnailClickRate": 0.04787926,
-      "thumbnailClickRatePercent": 4.79
+      "thumbnailImpressions": 8045,
+      "thumbnailClickRate": 0.04711001,
+      "thumbnailClickRatePercent": 4.71
     },
     "ZNhniw4DI7U": {
-      "thumbnailImpressions": 63064,
-      "thumbnailClickRate": 0.06472789,
-      "thumbnailClickRatePercent": 6.47
+      "thumbnailImpressions": 65741,
+      "thumbnailClickRate": 0.06498228,
+      "thumbnailClickRatePercent": 6.5
     },
     "sqwCRZgMQ-E": {
-      "thumbnailImpressions": 93388,
-      "thumbnailClickRate": 0.07518096,
-      "thumbnailClickRatePercent": 7.52
+      "thumbnailImpressions": 97059,
+      "thumbnailClickRate": 0.07484108,
+      "thumbnailClickRatePercent": 7.48
     },
     "ofsatFwAMhQ": {
-      "thumbnailImpressions": 58782,
-      "thumbnailClickRate": 0.04780375,
-      "thumbnailClickRatePercent": 4.78
-    },
-    "K5F53NDq-nA": {
-      "thumbnailImpressions": 1,
-      "thumbnailClickRate": 0.0,
-      "thumbnailClickRatePercent": 0.0
+      "thumbnailImpressions": 60912,
+      "thumbnailClickRate": 0.04800368,
+      "thumbnailClickRatePercent": 4.8
     },
     "nwSAdhywTsI": {
-      "thumbnailImpressions": 27733,
-      "thumbnailClickRate": 0.04828183,
-      "thumbnailClickRatePercent": 4.83
+      "thumbnailImpressions": 29074,
+      "thumbnailClickRate": 0.04798102,
+      "thumbnailClickRatePercent": 4.8
     },
     "-qgYTN66khU": {
-      "thumbnailImpressions": 20350,
-      "thumbnailClickRate": 0.04393121,
-      "thumbnailClickRatePercent": 4.39
+      "thumbnailImpressions": 21985,
+      "thumbnailClickRate": 0.04325677,
+      "thumbnailClickRatePercent": 4.33
     },
     "5j6o2IbvnBc": {
-      "thumbnailImpressions": 43138,
-      "thumbnailClickRate": 0.06666975,
-      "thumbnailClickRatePercent": 6.67
+      "thumbnailImpressions": 56036,
+      "thumbnailClickRate": 0.06251338,
+      "thumbnailClickRatePercent": 6.25
     },
     "E5slV9w-wfw": {
-      "thumbnailImpressions": 69975,
-      "thumbnailClickRate": 0.07509825,
-      "thumbnailClickRatePercent": 7.51
+      "thumbnailImpressions": 88147,
+      "thumbnailClickRate": 0.0718232,
+      "thumbnailClickRatePercent": 7.18
     },
     "afTxIpNNS_4": {
-      "thumbnailImpressions": 26704,
-      "thumbnailClickRate": 0.05800629,
-      "thumbnailClickRatePercent": 5.8
+      "thumbnailImpressions": 27991,
+      "thumbnailClickRate": 0.0579472,
+      "thumbnailClickRatePercent": 5.79
     },
     "mWKjuzndHLw": {
-      "thumbnailImpressions": 4726,
-      "thumbnailClickRate": 0.04062632,
-      "thumbnailClickRatePercent": 4.06
+      "thumbnailImpressions": 22191,
+      "thumbnailClickRate": 0.04425218,
+      "thumbnailClickRatePercent": 4.43
     },
     "0ctzuKTbklM": {
-      "thumbnailImpressions": 114333,
-      "thumbnailClickRate": 0.0725075,
-      "thumbnailClickRatePercent": 7.25
+      "thumbnailImpressions": 116480,
+      "thumbnailClickRate": 0.07191792,
+      "thumbnailClickRatePercent": 7.19
     }
   }
 }
