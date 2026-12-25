@@ -10866,7 +10866,104 @@ function renderInitialVideoSelections(){
    INITIAL CHARTS
 ========================================================= */
 
+function renderUploadOrderViewsChart(){
+
+  const canvas = document.getElementById("uploadOrderViewsChart");
+  const detail = document.getElementById("uploadOrderVideoDetail");
+
+  if(!canvas || typeof Chart === "undefined") return;
+
+  const videos = [...REAL_VIDEOS]
+    .filter(video =>
+      video?.dataApi?.viewCount !== null &&
+      video?.dataApi?.viewCount !== undefined &&
+      Number.isFinite(Number(video.dataApi.viewCount))
+    )
+    .sort((a,b) => String(a.publishedAt || a.date || "").localeCompare(String(b.publishedAt || b.date || "")));
+
+  if(!videos.length){
+    if(detail) detail.textContent = "再生回数データがありません。";
+    return;
+  }
+
+  destroyChart("uploadOrderViews");
+
+  const showVideoDetail = index => {
+    const video = videos[index];
+    if(!video || !detail) return;
+
+    detail.replaceChildren();
+    detail.classList.add("is-selected");
+
+    const image = document.createElement("img");
+    image.className = "upload-order-video-thumbnail";
+    image.src = video.thumbnail;
+    image.alt = "第" + (index + 1) + "本目の動画サムネイル";
+    image.loading = "lazy";
+
+    const meta = document.createElement("div");
+    meta.className = "upload-order-video-meta";
+    meta.textContent = "第" + (index + 1) + "本目　・　" + Number(video.dataApi.viewCount).toLocaleString("ja-JP") + "回再生";
+
+    detail.append(image, meta);
+
+    // Vibration API is supported on some browsers; iOS Safari may not expose it.
+    if(typeof navigator !== "undefined" && typeof navigator.vibrate === "function"){
+      navigator.vibrate(12);
+    }
+  };
+
+  CHARTS.uploadOrderViews = new Chart(canvas, {
+    type:"line",
+    data:{
+      labels:videos.map((_,index) => String(index + 1)),
+      datasets:[{
+        label:"再生回数",
+        data:videos.map(video => Number(video.dataApi.viewCount)),
+        borderColor:"#E7D400",
+        backgroundColor:"#E7D400",
+        pointBackgroundColor:"#FF3030",
+        pointBorderColor:"#FF3030",
+        pointBorderWidth:0,
+        pointRadius:videos.length > 80 ? 2.5 : 4,
+        pointHoverRadius:7,
+        pointHitRadius:12,
+        borderWidth:2.5,
+        tension:0.18
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      interaction:{mode:"nearest",intersect:true},
+      onClick:(event,elements)=>{
+        if(!elements.length) return;
+        showVideoDetail(elements[0].index);
+      },
+      plugins:{
+        legend:{display:false},
+        tooltip:{enabled:false}
+      },
+      scales:{
+        x:{
+          title:{display:true,text:"動画（古い順 → 新しい順）"},
+          grid:{display:false},
+          ticks:{autoSkip:true,maxTicksLimit:12,maxRotation:0}
+        },
+        y:{
+          beginAtZero:true,
+          title:{display:true,text:"再生回数"},
+          ticks:{callback:value => Number(value).toLocaleString("ja-JP")}
+        }
+      }
+    }
+  });
+}
+
+
 function renderInitialCharts(){
+
+  renderUploadOrderViewsChart();
 
   renderOverviewDailyChart(
     "views"
