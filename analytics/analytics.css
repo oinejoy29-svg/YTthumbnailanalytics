@@ -3461,3 +3461,14 @@ button.individual-video-hero{
 .upload-order-video-meta{font-size:12px;font-weight:800;line-height:1.5;}
 @keyframes uploadThumbIn{from{opacity:.5;transform:scale(.97);}to{opacity:1;transform:scale(1);}}
 @media(max-width:700px){.upload-order-video-detail{gap:9px;padding:8px;}.upload-order-video-thumbnail{width:116px;}.upload-order-video-meta{font-size:11px;}}
+
+
+/* More room for the upload-order views chart */
+.upload-order-views-card .large-chart{
+  height:410px;
+}
+@media(max-width:700px){
+  .upload-order-views-card .large-chart{
+    height:330px;
+  }
+}
