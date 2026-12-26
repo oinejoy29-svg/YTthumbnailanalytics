@@ -3192,3 +3192,29 @@ body.page-leaving{
   #downloadCollage { align-self: flex-start; }
   .collage-grid { grid-template-columns: repeat(var(--collage-columns, 10), minmax(0, 1fr)); }
 }
+
+/* =========================================================
+   Mobile portrait orientation lock
+   Landscape devices keep the portrait UI and rotate it.
+========================================================= */
+@media screen and (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    position: fixed;
+    top: 0;
+    left: 100vw;
+    width: 100vh;
+    height: 100vw;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    -webkit-overflow-scrolling: touch;
+  }
+}
