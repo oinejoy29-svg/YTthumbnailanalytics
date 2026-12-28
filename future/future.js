@@ -392,14 +392,14 @@ function subscribers() {
   });
 
   const today = todayJST();
-  if (adjustments[today] && (!adjusted.length || adjusted.at(-1).date < today)) {
+  const manualCurrent = currentSubscribers();
+  const todayRow = adjusted.find(row => row.date === today);
+  if (todayRow) {
+    todayRow.count = manualCurrent;
+  } else if (adjustments[today] || !adjusted.length || adjusted.at(-1).date < today) {
     adjusted.push({
       date: today,
-      count: rawCurrentSubscribers() +
-        Object.values(adjustments).reduce(
-          (sum, value) => sum + (Number(value) || 0),
-          0
-        )
+      count: manualCurrent
     });
   }
 
@@ -417,11 +417,25 @@ function latestSubscriber() {
 
 
 function currentSubscribers() {
-  const adjustments = getFutureSubscriberAdjustments();
-  const adjustmentTotal = Object.values(adjustments)
-    .reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const rawCurrent = rawCurrentSubscribers();
+  try {
+    const manual = localStorage.getItem("joyManualCurrentSubscriberCount");
+    if (manual !== null && Number.isFinite(Number(manual))) {
+      return Number(manual);
+    }
 
-  return rawCurrentSubscribers() + adjustmentTotal;
+    const adjustments = getFutureSubscriberAdjustments();
+    if (Object.keys(adjustments).length) {
+      const migrated = rawCurrent + Object.values(adjustments)
+        .reduce((sum, value) => sum + (Number(value) || 0), 0);
+      localStorage.setItem("joyManualCurrentSubscriberCount", String(migrated));
+      return migrated;
+    }
+  } catch (error) {
+    console.warn("Manual subscriber count unavailable:", error);
+  }
+
+  return rawCurrent;
 }
 
 
