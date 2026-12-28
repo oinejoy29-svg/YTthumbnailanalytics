@@ -2375,22 +2375,22 @@
     },
     {
       "date": "2026-12-28",
-      "subscribers": 1020,
+      "subscribers": 1030,
       "forecasts": {
         "30": {
-          "positive": 1139,
-          "standard": 1119,
-          "cautious": 1100
+          "positive": 1179,
+          "standard": 1155,
+          "cautious": 1130
         },
         "90": {
-          "positive": 1378,
-          "standard": 1318,
-          "cautious": 1259
+          "positive": 1478,
+          "standard": 1404,
+          "cautious": 1329
         },
         "365": {
-          "positive": 2472,
-          "standard": 2230,
-          "cautious": 1988
+          "positive": 2849,
+          "standard": 2546,
+          "cautious": 2242
         }
       }
     }
