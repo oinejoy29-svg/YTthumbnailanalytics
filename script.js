@@ -28,6 +28,7 @@ return `${Number(m)}/${Number(d)}`;
 };
 
 const CURRENT_SUBSCRIBER_ADJUSTMENTS_KEY = "joyCurrentSubscriberAdjustments";
+const MANUAL_CURRENT_SUBSCRIBER_COUNT_KEY = "joyManualCurrentSubscriberCount";
 const LEGACY_CURRENT_SUBSCRIBER_OVERRIDE_KEY = "joyCurrentSubscriberOverride";
 
 function getSubscriberAdjustmentMap(rawCurrent) {
@@ -48,16 +49,39 @@ function getSubscriberAdjustmentMap(rawCurrent) {
   return adjustments;
 }
 
+function getManualCurrentSubscriberCount(rawCurrent) {
+  try {
+    const saved = localStorage.getItem(MANUAL_CURRENT_SUBSCRIBER_COUNT_KEY);
+    if (saved !== null && Number.isFinite(Number(saved))) return Number(saved);
+
+    const adjustments = getSubscriberAdjustmentMap(rawCurrent);
+    const hasManualAdjustment = Object.keys(adjustments).length > 0;
+    if (hasManualAdjustment) {
+      const migratedCount = Number(rawCurrent || 0) +
+        Object.values(adjustments).reduce((sum, value) => sum + (Number(value) || 0), 0);
+      localStorage.setItem(MANUAL_CURRENT_SUBSCRIBER_COUNT_KEY, String(migratedCount));
+      return migratedCount;
+    }
+  } catch (error) {
+    console.warn("Manual subscriber count unavailable:", error);
+  }
+  return null;
+}
+
 function getCurrentSubscriberCount() {
   const rows = DATA.subscribers || [];
   const rawCurrent = Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
-  const adjustments = getSubscriberAdjustmentMap(rawCurrent);
-  return rawCurrent + Object.values(adjustments).reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const manualCount = getManualCurrentSubscriberCount(rawCurrent);
+  return manualCount === null ? rawCurrent : manualCount;
 }
 
 function recordCurrentSubscriberAdjustment(step) {
   const rows = DATA.subscribers || [];
   const rawCurrent = Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+  const current = getCurrentSubscriberCount();
+  const next = current + Number(step);
+  localStorage.setItem(MANUAL_CURRENT_SUBSCRIBER_COUNT_KEY, String(next));
+
   const adjustments = getSubscriberAdjustmentMap(rawCurrent);
   const date = todayJST();
   adjustments[date] = (Number(adjustments[date]) || 0) + Number(step);
@@ -293,7 +317,14 @@ const adjusted = rows.map(row => {
   };
 });
 const today = todayJST();
-if (adjustments[today] && (!adjusted.length || adjusted.at(-1).date < today)) {
+const manualCurrent = getManualCurrentSubscriberCount(rawCurrent);
+if (manualCurrent !== null) {
+  const todayRow = adjusted.find(row => row.date === today);
+  if (todayRow) todayRow.count = manualCurrent;
+  else if (adjustments[today] || !adjusted.length || adjusted.at(-1).date < today) {
+    adjusted.push({ date: today, count: manualCurrent });
+  }
+} else if (adjustments[today] && (!adjusted.length || adjusted.at(-1).date < today)) {
   adjusted.push({ date: today, count: rawCurrent + Object.values(adjustments).reduce((sum, value) => sum + (Number(value) || 0), 0) });
 }
 return adjusted;
