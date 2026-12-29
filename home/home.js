@@ -93,6 +93,7 @@ async function initHome() {
 ========================= */
 
 const HOME_SUBSCRIBER_ADJUSTMENTS_KEY = "joyCurrentSubscriberAdjustments";
+const HOME_MANUAL_SUBSCRIBER_COUNT_KEY = "joyManualCurrentSubscriberCount";
 const HOME_LEGACY_SUBSCRIBER_OVERRIDE_KEY = "joyCurrentSubscriberOverride";
 
 function getHomeTodayJST(){
@@ -118,12 +119,25 @@ function getHomeSubscriberAdjustmentMap(rawCurrent){
 function getHomeCurrentSubscriberCount(){
   const rows = Array.isArray(HOME_DATA?.subscribers) ? HOME_DATA.subscribers : [];
   const raw = Number(HOME_DATA?.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
-  const adjustments = getHomeSubscriberAdjustmentMap(raw);
-  return raw + Object.values(adjustments).reduce((sum,value)=>sum+(Number(value)||0),0);
+  try {
+    const manual = localStorage.getItem(HOME_MANUAL_SUBSCRIBER_COUNT_KEY);
+    if(manual !== null && Number.isFinite(Number(manual))) return Number(manual);
+
+    const adjustments = getHomeSubscriberAdjustmentMap(raw);
+    if(Object.keys(adjustments).length){
+      const migrated = raw + Object.values(adjustments).reduce((sum,value)=>sum+(Number(value)||0),0);
+      localStorage.setItem(HOME_MANUAL_SUBSCRIBER_COUNT_KEY,String(migrated));
+      return migrated;
+    }
+  } catch(error){ console.warn("Manual subscriber count unavailable:",error); }
+  return raw;
 }
 function recordHomeSubscriberAdjustment(step){
   const rows = Array.isArray(HOME_DATA?.subscribers) ? HOME_DATA.subscribers : [];
   const raw = Number(HOME_DATA?.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+  const next = getHomeCurrentSubscriberCount() + Number(step);
+  localStorage.setItem(HOME_MANUAL_SUBSCRIBER_COUNT_KEY,String(next));
+
   const adjustments = getHomeSubscriberAdjustmentMap(raw);
   const date = getHomeTodayJST();
   adjustments[date] = (Number(adjustments[date])||0) + Number(step);
@@ -139,8 +153,11 @@ function getHomeAdjustedSubscriberRows(rows){
     return {...row,count:Number(row.count)+cumulative};
   });
   const today = getHomeTodayJST();
-  if(adjustments[today] && (!adjusted.length || adjusted.at(-1).date < today)){
-    adjusted.push({date:today,count:raw+Object.values(adjustments).reduce((sum,value)=>sum+(Number(value)||0),0)});
+  const manualCurrent = getHomeCurrentSubscriberCount();
+  const todayRow = adjusted.find(row=>row.date===today);
+  if(todayRow) todayRow.count = manualCurrent;
+  else if(adjustments[today] || !adjusted.length || adjusted.at(-1).date < today){
+    adjusted.push({date:today,count:manualCurrent});
   }
   return adjusted;
 }
