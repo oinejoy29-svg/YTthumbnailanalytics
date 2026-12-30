@@ -615,10 +615,26 @@ function growthPaces() {
 
 function loadGoalState() {
 
-  const state =
-    DATA.goalForecast;
+  // Keep a reached milestone's next forecast fixed across page loads.
+  try {
+    const saved = localStorage.getItem(GOAL_STATE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (
+        parsed &&
+        typeof parsed === "object" &&
+        Number.isFinite(Number(parsed.target)) &&
+        Number.isFinite(Number(parsed.startCount)) &&
+        Number.isFinite(Number(parsed.fixedPace))
+      ) {
+        return parsed;
+      }
+    }
+  } catch (error) {
+    console.warn("Saved goal state unavailable:", error);
+  }
 
-
+  const state = DATA.goalForecast;
   return (
     state &&
     typeof state === "object"
@@ -776,33 +792,35 @@ function processGoalState() {
   const current =
     currentSubscribers();
 
-  const rawCurrent =
-    rawCurrentSubscribers();
-
   if (
     state &&
     Number.isFinite(Number(state.target)) &&
     Number.isFinite(Number(state.startCount)) &&
     Number.isFinite(Number(state.fixedPace))
   ) {
-    /*
-      手動調整が入った場合、または保存済み目標を
-      すでに超えている場合は、調整後の人数を起点に
-      次の100人単位の目標と到達予測を再計算する。
-      元のdata.jsonや保存済み予測値は変更しない。
-    */
-    if (current !== rawCurrent || current >= Number(state.target)) {
-      return createGoalState();
+    // Preserve the original ETA until the target is actually reached.
+    if (current < Number(state.target)) {
+      return state;
     }
 
-    return state;
+    // Create the next goal once, at the moment this goal is achieved.
+    const nextState = createGoalState();
+    try {
+      localStorage.setItem(GOAL_STATE_KEY, JSON.stringify(nextState));
+    } catch (error) {
+      console.warn("Unable to save next goal state:", error);
+    }
+    return nextState;
   }
 
-  /*
-    backend側の固定予測がまだ無い場合だけ
-    一時表示用に計算する。この値は保存しない。
-  */
-  return createGoalState();
+  // Establish and persist a fixed initial forecast if none exists.
+  const initialState = createGoalState();
+  try {
+    localStorage.setItem(GOAL_STATE_KEY, JSON.stringify(initialState));
+  } catch (error) {
+    console.warn("Unable to save initial goal state:", error);
+  }
+  return initialState;
 
 }
 
