@@ -1,6 +1,10 @@
 name: Update YouTube Data
 
 on:
+  push:
+    paths:
+      - 'update_data.py'
+      - '.github/workflows/update.yml'
   schedule:
     # 12:00 JST
     - cron: '17 3 * * *'
