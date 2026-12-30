@@ -377,13 +377,23 @@ def get_all_videos(
                 ]
             )
 
+            # YouTube API may omit contentDetails.duration for
+            # live/upcoming or otherwise incomplete video resources.
+            # Keep the video in the dataset and treat unknown duration as 0;
+            # a later scheduled run can fill the actual duration.
+            duration_iso = (
+                item.get(
+                    "contentDetails",
+                    {},
+                ).get(
+                    "duration",
+                    "PT0S",
+                )
+            )
+
             seconds = (
                 iso_duration_seconds(
-                    item[
-                        "contentDetails"
-                    ][
-                        "duration"
-                    ]
+                    duration_iso
                 )
             )
 
