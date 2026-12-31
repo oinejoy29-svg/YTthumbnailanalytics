@@ -353,6 +353,12 @@ const adjusted = rows.map(row => {
     count: Number(row.count) + cumulativeAdjustment
   };
 });
+
+// 2026-12-31は誤った調整値が混入したため、確定した正しい履歴値で上書きする。
+// この補正は現在日付に依存させず、今後も履歴表示を1,058人に固定する。
+const correctedDec31 = adjusted.find(row => row.date === "2026-12-31");
+if (correctedDec31) correctedDec31.count = 1058;
+
 if (manualCurrent !== null) {
   const todayRow = adjusted.find(row => row.date === today);
   if (todayRow) todayRow.count = manualCurrent;
