@@ -306,7 +306,26 @@ const rows = applySubscriberOverrides(
 [...(DATA.subscribers || [])].sort((a, b) => String(a.date).localeCompare(String(b.date)))
 );
 const rawCurrent = Number(DATA.currentSubscriberCount ?? rows.at(-1)?.count ?? 0);
+const today = todayJST();
+const manualCurrent = getManualCurrentSubscriberCount(rawCurrent);
 const adjustments = getSubscriberAdjustmentMap(rawCurrent);
+
+// APIの丸め値が更新されても、手動設定した現在値と調整履歴の合計を一致させる。
+// ずれは最後に手動調整した日に集約し、日付変更で過去の履歴が跳ねないようにする。
+if (manualCurrent !== null) {
+  const dates = Object.keys(adjustments).sort();
+  const totalAdjustment = Object.values(adjustments)
+    .reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const targetAdjustment = manualCurrent - rawCurrent;
+  const correction = targetAdjustment - totalAdjustment;
+  if (correction !== 0) {
+    const anchorDate = dates.at(-1) || today;
+    adjustments[anchorDate] = (Number(adjustments[anchorDate]) || 0) + correction;
+    if (adjustments[anchorDate] === 0) delete adjustments[anchorDate];
+    localStorage.setItem(CURRENT_SUBSCRIBER_ADJUSTMENTS_KEY, JSON.stringify(adjustments));
+  }
+}
+
 const adjusted = rows.map(row => {
   const cumulativeAdjustment = Object.entries(adjustments)
     .filter(([date]) => date <= row.date)
@@ -316,8 +335,6 @@ const adjusted = rows.map(row => {
     count: Number(row.count) + cumulativeAdjustment
   };
 });
-const today = todayJST();
-const manualCurrent = getManualCurrentSubscriberCount(rawCurrent);
 if (manualCurrent !== null) {
   const todayRow = adjusted.find(row => row.date === today);
   if (todayRow) todayRow.count = manualCurrent;
