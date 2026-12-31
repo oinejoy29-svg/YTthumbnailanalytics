@@ -310,6 +310,24 @@ const today = todayJST();
 const manualCurrent = getManualCurrentSubscriberCount(rawCurrent);
 const adjustments = getSubscriberAdjustmentMap(rawCurrent);
 
+// 2026-12-31の履歴に誤って保存された1,083人を、ユーザー確認済みの1,058人へ一度だけ補正する。
+// 12/31以降の古い調整値を整理し、12/31時点の累積調整が正確に8人になるよう固定する。
+if (today === "2027-01-01" && manualCurrent === 1058) {
+  const correctionDate = "2026-12-31";
+  const correctionRow = rows.find(row => row.date === correctionDate);
+  if (correctionRow) {
+    const priorAdjustment = Object.entries(adjustments)
+      .filter(([date]) => date < correctionDate)
+      .reduce((sum, [, value]) => sum + (Number(value) || 0), 0);
+    Object.keys(adjustments).forEach(date => {
+      if (date >= correctionDate) delete adjustments[date];
+    });
+    adjustments[correctionDate] = 1058 - Number(correctionRow.count) - priorAdjustment;
+    if (adjustments[correctionDate] === 0) delete adjustments[correctionDate];
+    localStorage.setItem(CURRENT_SUBSCRIBER_ADJUSTMENTS_KEY, JSON.stringify(adjustments));
+  }
+}
+
 // APIの丸め値が更新されても、手動設定した現在値と調整履歴の合計を一致させる。
 // ずれは最後に手動調整した日に集約し、日付変更で過去の履歴が跳ねないようにする。
 if (manualCurrent !== null) {
