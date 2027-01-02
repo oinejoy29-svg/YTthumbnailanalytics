@@ -2480,22 +2480,22 @@
     },
     {
       "date": "2027-01-02",
-      "subscribers": 1060,
+      "subscribers": 1070,
       "forecasts": {
         "30": {
-          "positive": 1235,
-          "standard": 1206,
-          "cautious": 1177
+          "positive": 1275,
+          "standard": 1241,
+          "cautious": 1207
         },
         "90": {
-          "positive": 1585,
-          "standard": 1497,
-          "cautious": 1410
+          "positive": 1685,
+          "standard": 1583,
+          "cautious": 1480
         },
         "365": {
-          "positive": 3189,
-          "standard": 2834,
-          "cautious": 2479
+          "positive": 3565,
+          "standard": 3149,
+          "cautious": 2734
         }
       }
     }
